@@ -1,0 +1,1061 @@
+{
+ "week": 8,
+ "title": {
+  "en": "Plans for the future",
+  "rw": "Imigambi y'ejo hazaza"
+ },
+ "days": [
+  {
+   "id": "w08d1",
+   "week": 8,
+   "day": 1,
+   "title": {
+    "en": "I'm going to...",
+    "rw": "Ngiye ..."
+   },
+   "sound": "schwa",
+   "pairs": [
+    {
+     "id": "w08d1-s01",
+     "a": "a car",
+     "b": "the car"
+    },
+    {
+     "id": "w08d1-s02",
+     "a": "a shop",
+     "b": "the shop"
+    },
+    {
+     "id": "w08d1-s03",
+     "a": "a bag",
+     "b": "the bag"
+    },
+    {
+     "id": "w08d1-s04",
+     "a": "an egg",
+     "b": "the egg"
+    },
+    {
+     "id": "w08d1-s05",
+     "a": "a phone",
+     "b": "the phone"
+    }
+   ],
+   "grammar_rw": "Ku byo uteganya gukora: BE GOING TO + inshinga: I'm going to visit my mother. She's going to open a new shop. Iyo bavuga vuba, benshi bavuga \"gonna\": I'm gonna... Ikibazo: Are you going to...? What are you going to do?",
+   "items": [
+    {
+     "id": "w08d1-p01",
+     "en": "I'm going to visit my mother.",
+     "rw": "Ngiye gusura mama.",
+     "say": "aim GO-ing tu VI-zit mai MA-dher",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "Nzasura mama."
+     ]
+    },
+    {
+     "id": "w08d1-p02",
+     "en": "What are you going to do?",
+     "rw": "Uzakora iki?",
+     "say": "wat ar yu GO-ing tu DUU",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d1-p03",
+     "en": "I'm going to save money.",
+     "rw": "Ngiye kwizigamira amafaranga.",
+     "say": "aim GO-ing tu SEIV MA-ni",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d1-p04",
+     "en": "We're going to open a new shop.",
+     "rw": "Tugiye gufungura iduka rishya.",
+     "say": "wir GO-ing tu O-pan a NUU SHAP",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d1-p05",
+     "en": "She's going to travel.",
+     "rw": "Agiye gukora urugendo.",
+     "say": "shiz GO-ing tu TRA-vl",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d1-p06",
+     "en": "next month",
+     "rw": "ukwezi gutaha",
+     "say": "nekst MANTH",
+     "ex": null
+    },
+    {
+     "id": "w08d1-p07",
+     "en": "next year",
+     "rw": "umwaka utaha",
+     "say": "nekst YIR",
+     "ex": null
+    },
+    {
+     "id": "w08d1-p08",
+     "en": "this weekend",
+     "rw": "muri izi mpera z'icyumweru",
+     "say": "dhis WIIK-end",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d1-p09",
+     "en": "My plan is to ...",
+     "rw": "Umugambi wanjye ni ...",
+     "say": "mai PLAN iz tu",
+     "ex": null
+    },
+    {
+     "id": "w08d1-p10",
+     "en": "I hope so.",
+     "rw": "Ndabyizeye.",
+     "say": "ai HOP so",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d1-d01",
+     "who": "Grace",
+     "en": "Benia, what are you going to do this weekend?",
+     "rw": "Benia, uzakora iki muri izi mpera z'icyumweru?",
+     "check": true
+    },
+    {
+     "id": "w08d1-d02",
+     "who": "Benia",
+     "en": "I'm going to visit my mother. And you?",
+     "rw": "Ngiye gusura mama. Nawe se?",
+     "check": true
+    },
+    {
+     "id": "w08d1-d03",
+     "who": "Grace",
+     "en": "I'm going to rest! What about next year?",
+     "rw": "Ngiye kuruhuka! Naho umwaka utaha?",
+     "check": true
+    },
+    {
+     "id": "w08d1-d04",
+     "who": "Benia",
+     "en": "My plan is to grow my business. I'm going to save money.",
+     "rw": "Umugambi wanjye ni uguteza imbere ubucuruzi bwanjye. Ngiye kwizigamira amafaranga.",
+     "check": true
+    },
+    {
+     "id": "w08d1-d05",
+     "who": "Grace",
+     "en": "Are you going to open a new shop?",
+     "rw": "Uzafungura iduka rishya?",
+     "check": true
+    },
+    {
+     "id": "w08d1-d06",
+     "who": "Benia",
+     "en": "Maybe. I hope so!",
+     "rw": "Wenda. Ndabyizeye!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w08d2",
+   "week": 8,
+   "day": 2,
+   "title": {
+    "en": "Dates and months",
+    "rw": "Amatariki n'amezi"
+   },
+   "sound": "th",
+   "pairs": [
+    {
+     "id": "w08d2-s01",
+     "a": "four",
+     "b": "fourth"
+    },
+    {
+     "id": "w08d2-s02",
+     "a": "six",
+     "b": "sixth"
+    },
+    {
+     "id": "w08d2-s03",
+     "a": "seven",
+     "b": "seventh"
+    },
+    {
+     "id": "w08d2-s04",
+     "a": "nine",
+     "b": "ninth"
+    },
+    {
+     "id": "w08d2-s05",
+     "a": "ten",
+     "b": "tenth"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w08d2-p01",
+     "en": "January, February, March",
+     "rw": "Mutarama, Gashyantare, Werurwe",
+     "say": "JAN-yu-e-ri, FE-bru-e-ri, MARC",
+     "ex": null
+    },
+    {
+     "id": "w08d2-p02",
+     "en": "April, May, June",
+     "rw": "Mata, Gicurasi, Kamena",
+     "say": "EI-pral, MEI, JUUN",
+     "ex": null
+    },
+    {
+     "id": "w08d2-p03",
+     "en": "July, August, September",
+     "rw": "Nyakanga, Kanama, Nzeri",
+     "say": "ju-LAI, O-gast, sep-TEM-ber",
+     "ex": null
+    },
+    {
+     "id": "w08d2-p04",
+     "en": "October, November, December",
+     "rw": "Ukwakira, Ugushyingo, Ukuboza",
+     "say": "ak-TO-ber, no-VEM-ber, di-SEM-ber",
+     "ex": null
+    },
+    {
+     "id": "w08d2-p05",
+     "en": "first, second, third",
+     "rw": "uwa mbere, uwa kabiri, uwa gatatu",
+     "say": "FERST, SE-kand, THERD",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d2-p06",
+     "en": "fourth, fifth",
+     "rw": "uwa kane, uwa gatanu",
+     "say": "FORTH, FIFTH",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d2-p07",
+     "en": "What's the date today?",
+     "rw": "Uyu munsi ni itariki ya kangahe?",
+     "say": "wats dha DEIT tu-DEI",
+     "ex": null,
+     "check": true,
+     "also": [
+      "What is today's date?"
+     ]
+    },
+    {
+     "id": "w08d2-p08",
+     "en": "It's the fifth of May.",
+     "rw": "Ni itariki ya gatanu Gicurasi.",
+     "say": "its dha FIFTH av MEI",
+     "ex": null,
+     "check": true,
+     "also": [
+      "It's May fifth.",
+      "It's May 5th."
+     ]
+    },
+    {
+     "id": "w08d2-p09",
+     "en": "When is your birthday?",
+     "rw": "Isabukuru yawe y'amavuko ni ryari?",
+     "say": "wen iz yor BERTH-dei",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d2-p10",
+     "en": "Happy birthday!",
+     "rw": "Isabukuru nziza!",
+     "say": "HA-pi BERTH-dei",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d2-d01",
+     "who": "Customer",
+     "en": "Excuse me, what's the date today?",
+     "rw": "Imbabazi, uyu munsi ni itariki ya kangahe?",
+     "check": true
+    },
+    {
+     "id": "w08d2-d02",
+     "who": "Benia",
+     "en": "It's the fifth of May.",
+     "rw": "Ni itariki ya gatanu Gicurasi.",
+     "check": true
+    },
+    {
+     "id": "w08d2-d03",
+     "who": "Customer",
+     "en": "Thank you. When does the new stock arrive?",
+     "rw": "Murakoze. Ibicuruzwa bishya bizagera ryari?",
+     "check": true
+    },
+    {
+     "id": "w08d2-d04",
+     "who": "Benia",
+     "en": "Next week, on the ninth.",
+     "rw": "Icyumweru gitaha, ku itariki ya cyenda.",
+     "check": true
+    },
+    {
+     "id": "w08d2-d05",
+     "who": "Customer",
+     "en": "Good. It's my daughter's birthday on the tenth!",
+     "rw": "Ni byiza. Isabukuru y'amavuko y'umukobwa wanjye ni ku itariki ya cumi!",
+     "check": true
+    },
+    {
+     "id": "w08d2-d06",
+     "who": "Benia",
+     "en": "Happy birthday to her!",
+     "rw": "Isabukuru nziza kuri we!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w08d3",
+   "week": 8,
+   "day": 3,
+   "title": {
+    "en": "Appointments on the phone",
+    "rw": "Gahunda kuri telefoni"
+   },
+   "sound": "stress",
+   "pairs": [
+    {
+     "id": "w08d3-s01",
+     "a": "thirteen",
+     "b": "thirty"
+    },
+    {
+     "id": "w08d3-s02",
+     "a": "fourteen",
+     "b": "forty"
+    },
+    {
+     "id": "w08d3-s03",
+     "a": "fifteen",
+     "b": "fifty"
+    },
+    {
+     "id": "w08d3-s04",
+     "a": "sixteen",
+     "b": "sixty"
+    },
+    {
+     "id": "w08d3-s05",
+     "a": "nineteen",
+     "b": "ninety"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w08d3-p01",
+     "en": "I'd like to make an appointment.",
+     "rw": "Ndashaka gufata gahunda.",
+     "say": "aid laik tu MEIK an a-POINT-mant",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p02",
+     "en": "Can we meet on Monday?",
+     "rw": "Twahura ku wa mbere?",
+     "say": "kan wi MIIT an MAN-dei",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p03",
+     "en": "Is Tuesday OK for you?",
+     "rw": "Ku wa kabiri byakorohera?",
+     "say": "iz TUUZ-dei o-KEI for yu",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Is Tuesday good for you?"
+     ]
+    },
+    {
+     "id": "w08d3-p04",
+     "en": "What time is good for you?",
+     "rw": "Ni saa ngahe ikorohereye?",
+     "say": "wat TAIM iz GUD for yu",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p05",
+     "en": "In the morning is better.",
+     "rw": "Mu gitondo ni byiza kurusha.",
+     "say": "in dha MOR-ning iz BE-ter",
+     "ex": null
+    },
+    {
+     "id": "w08d3-p06",
+     "en": "I'm sorry, I'm not available.",
+     "rw": "Mbabarira, sinzaboneka.",
+     "say": "aim SA-ri, aim nat a-VEI-la-bl",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p07",
+     "en": "Can we change the time?",
+     "rw": "Twahindura isaha?",
+     "say": "kan wi CEINJ dha TAIM",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p08",
+     "en": "I'll send you a message.",
+     "rw": "Ndakoherereza ubutumwa.",
+     "say": "ail SEND yu a ME-sij",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p09",
+     "en": "See you then.",
+     "rw": "Tuzabonana icyo gihe.",
+     "say": "SII yu DHEN",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d3-p10",
+     "en": "Please confirm.",
+     "rw": "Nyamuneka wemeze.",
+     "say": "pliiz kan-FERM",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d3-d01",
+     "who": "Benia",
+     "en": "Hello, this is Benia. I'd like to make an appointment with the supplier.",
+     "rw": "Muraho, ni Benia. Ndashaka gufata gahunda yo guhura n'umuranguza.",
+     "check": true
+    },
+    {
+     "id": "w08d3-d02",
+     "who": "Secretary",
+     "en": "Of course. Can you come on Monday?",
+     "rw": "Birumvikana. Waza ku wa mbere?",
+     "check": true
+    },
+    {
+     "id": "w08d3-d03",
+     "who": "Benia",
+     "en": "I'm sorry, I'm not available on Monday. Is Tuesday OK?",
+     "rw": "Mbabarira, ku wa mbere sinzaboneka. Ku wa kabiri byashoboka?",
+     "check": true
+    },
+    {
+     "id": "w08d3-d04",
+     "who": "Secretary",
+     "en": "Yes. What time is good for you?",
+     "rw": "Yego. Ni saa ngahe ikorohereye?",
+     "check": true
+    },
+    {
+     "id": "w08d3-d05",
+     "who": "Benia",
+     "en": "In the morning is better. At nine?",
+     "rw": "Mu gitondo ni byiza kurusha. Saa tatu?"
+    },
+    {
+     "id": "w08d3-d06",
+     "who": "Secretary",
+     "en": "Nine is fine. I'll send you a message.",
+     "rw": "Saa tatu ni sawa. Ndakoherereza ubutumwa.",
+     "check": true
+    },
+    {
+     "id": "w08d3-d07",
+     "who": "Benia",
+     "en": "Thank you. See you then.",
+     "rw": "Murakoze. Tuzabonana icyo gihe.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w08d4",
+   "week": 8,
+   "day": 4,
+   "title": {
+    "en": "Advice: you should",
+    "rw": "Inama: ukwiye"
+   },
+   "sound": "full-fool",
+   "pairs": [
+    {
+     "id": "w08d4-s01",
+     "a": "soot",
+     "b": "suit"
+    },
+    {
+     "id": "w08d4-s02",
+     "a": "hood",
+     "b": "who'd"
+    },
+    {
+     "id": "w08d4-s03",
+     "a": "stood",
+     "b": "stewed"
+    },
+    {
+     "id": "w08d4-s04",
+     "a": "could",
+     "b": "cooed"
+    },
+    {
+     "id": "w08d4-s05",
+     "a": "foot",
+     "b": "food"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w08d4-p01",
+     "en": "I think ...",
+     "rw": "Ndatekereza ko ...",
+     "say": "ai THINK",
+     "ex": {
+      "en": "I think it's a good idea.",
+      "rw": "Ndatekereza ko ari igitekerezo cyiza."
+     }
+    },
+    {
+     "id": "w08d4-p02",
+     "en": "You should rest.",
+     "rw": "Ukwiye kuruhuka.",
+     "say": "yu shud REST",
+     "ex": null
+    },
+    {
+     "id": "w08d4-p03",
+     "en": "You shouldn't worry.",
+     "rw": "Ntukwiye guhangayika.",
+     "say": "yu SHU-dant WA-ri",
+     "ex": null,
+     "also": [
+      "Don't worry."
+     ]
+    },
+    {
+     "id": "w08d4-p04",
+     "en": "What do you think?",
+     "rw": "Ubitekerezaho iki?",
+     "say": "wat du yu THINK",
+     "ex": null,
+     "check": true,
+     "also": [
+      "What's your opinion?"
+     ]
+    },
+    {
+     "id": "w08d4-p05",
+     "en": "In my opinion, ...",
+     "rw": "Ku bwanjye, ...",
+     "say": "in mai a-PIN-yan",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d4-p06",
+     "en": "I agree.",
+     "rw": "Ndemeranya nawe.",
+     "say": "ai a-GRII",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d4-p07",
+     "en": "I don't agree.",
+     "rw": "Sinemeranya nawe.",
+     "say": "ai dont a-GRII",
+     "ex": null,
+     "check": true,
+     "also": [
+      "I disagree."
+     ]
+    },
+    {
+     "id": "w08d4-p08",
+     "en": "That's a good idea.",
+     "rw": "Icyo ni igitekerezo cyiza.",
+     "say": "dhats a gud ai-DII-a",
+     "ex": null
+    },
+    {
+     "id": "w08d4-p09",
+     "en": "Why not?",
+     "rw": "Kuki bitashoboka?",
+     "say": "wai NAT",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d4-p10",
+     "en": "You're right.",
+     "rw": "Uvuze ukuri.",
+     "say": "yor RAIT",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d4-d01",
+     "who": "Grace",
+     "en": "Benia, I want to sell vegetables too. What do you think?",
+     "rw": "Benia, nanjye ndashaka gucuruza imboga. Ubitekerezaho iki?",
+     "check": true
+    },
+    {
+     "id": "w08d4-d02",
+     "who": "Benia",
+     "en": "I think it's a good idea. People buy vegetables every day.",
+     "rw": "Ndatekereza ko ari igitekerezo cyiza. Abantu bagura imboga buri munsi.",
+     "check": true
+    },
+    {
+     "id": "w08d4-d03",
+     "who": "Grace",
+     "en": "But I'm worried. I don't have much money.",
+     "rw": "Ariko ndahangayitse. Nta mafaranga menshi mfite.",
+     "check": true
+    },
+    {
+     "id": "w08d4-d04",
+     "who": "Benia",
+     "en": "You shouldn't worry. You should start small.",
+     "rw": "Ntukwiye guhangayika. Ukwiye gutangira buhoro buhoro.",
+     "check": true
+    },
+    {
+     "id": "w08d4-d05",
+     "who": "Grace",
+     "en": "You're right. In my opinion, the market is a good place.",
+     "rw": "Uvuze ukuri. Ku bwanjye, isoko ni ahantu heza.",
+     "check": true
+    },
+    {
+     "id": "w08d4-d06",
+     "who": "Benia",
+     "en": "I agree. Why not? Good luck!",
+     "rw": "Ndemeranya nawe. Kuki bitashoboka? Amahirwe masa!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w08d5",
+   "week": 8,
+   "day": 5,
+   "title": {
+    "en": "Invitations",
+    "rw": "Ubutumire"
+   },
+   "sound": "cat-cut",
+   "pairs": [
+    {
+     "id": "w08d5-s01",
+     "a": "bank",
+     "b": "bunk"
+    },
+    {
+     "id": "w08d5-s02",
+     "a": "hang",
+     "b": "hung"
+    },
+    {
+     "id": "w08d5-s03",
+     "a": "drank",
+     "b": "drunk"
+    },
+    {
+     "id": "w08d5-s04",
+     "a": "stack",
+     "b": "stuck"
+    },
+    {
+     "id": "w08d5-s05",
+     "a": "batter",
+     "b": "butter"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w08d5-p01",
+     "en": "Would you like to come to my party?",
+     "rw": "Wifuza kuza mu birori byanjye?",
+     "say": "wud yu laik tu KAM tu mai PAR-ti",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Do you want to come to my party?"
+     ]
+    },
+    {
+     "id": "w08d5-p02",
+     "en": "Would you like some tea?",
+     "rw": "Wakwifuza icyayi?",
+     "say": "wud yu laik sam TII",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Do you want some tea?"
+     ]
+    },
+    {
+     "id": "w08d5-p03",
+     "en": "Yes, I'd love to.",
+     "rw": "Yego, byanshimisha.",
+     "say": "yes, aid LAV tu",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Yes, I would love to."
+     ]
+    },
+    {
+     "id": "w08d5-p04",
+     "en": "Thank you for inviting me.",
+     "rw": "Murakoze kuntumira.",
+     "say": "THANK yu for in-VAI-ting mi",
+     "ex": null,
+     "also": [
+      "Thanks for inviting me."
+     ]
+    },
+    {
+     "id": "w08d5-p05",
+     "en": "I'm afraid I can't come.",
+     "rw": "Mbabarira, sinzashobora kuza.",
+     "say": "aim a-FREID ai kant KAM",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d5-p06",
+     "en": "Maybe another time.",
+     "rw": "Wenda ikindi gihe.",
+     "say": "MEI-bi a-NA-dher TAIM",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d5-p07",
+     "en": "It's a wedding.",
+     "rw": "Ni ubukwe.",
+     "say": "its a WE-ding",
+     "ex": null
+    },
+    {
+     "id": "w08d5-p08",
+     "en": "Can I bring my friend?",
+     "rw": "Nshobora kuzana inshuti yanjye?",
+     "say": "kan ai BRING mai FREND",
+     "ex": null
+    },
+    {
+     "id": "w08d5-p09",
+     "en": "What should I bring?",
+     "rw": "Nzane iki?",
+     "say": "wat shud ai BRING",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d5-p10",
+     "en": "Just bring yourself!",
+     "rw": "Uzaze gusa!",
+     "say": "jast BRING yor-SELF",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d5-d01",
+     "who": "Grace",
+     "en": "Benia, would you like to come to my party on Saturday?",
+     "rw": "Benia, wifuza kuza mu birori byanjye ku wa gatandatu?",
+     "check": true
+    },
+    {
+     "id": "w08d5-d02",
+     "who": "Benia",
+     "en": "Yes, I'd love to! Thank you for inviting me.",
+     "rw": "Yego, byanshimisha! Murakoze kuntumira.",
+     "check": true
+    },
+    {
+     "id": "w08d5-d03",
+     "who": "Grace",
+     "en": "It's my son's birthday.",
+     "rw": "Ni isabukuru y'amavuko y'umuhungu wanjye.",
+     "check": true
+    },
+    {
+     "id": "w08d5-d04",
+     "who": "Benia",
+     "en": "Wonderful! Can I bring my friend?",
+     "rw": "Ni byiza cyane! Nshobora kuzana inshuti yanjye?",
+     "check": true
+    },
+    {
+     "id": "w08d5-d05",
+     "who": "Grace",
+     "en": "Of course.",
+     "rw": "Birumvikana.",
+     "check": true
+    },
+    {
+     "id": "w08d5-d06",
+     "who": "Benia",
+     "en": "What should I bring?",
+     "rw": "Nzane iki?",
+     "check": true
+    },
+    {
+     "id": "w08d5-d07",
+     "who": "Grace",
+     "en": "Just bring yourself!",
+     "rw": "Uzaze gusa!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w08d6",
+   "week": 8,
+   "day": 6,
+   "title": {
+    "en": "About me: two minutes",
+    "rw": "Ndivuga: iminota ibiri"
+   },
+   "sound": "stress",
+   "pairs": [
+    {
+     "id": "w08d6-s01",
+     "a": "works",
+     "b": "work"
+    },
+    {
+     "id": "w08d6-s02",
+     "a": "opened",
+     "b": "open"
+    },
+    {
+     "id": "w08d6-s03",
+     "a": "bird",
+     "b": "bed"
+    },
+    {
+     "id": "w08d6-s04",
+     "a": "three",
+     "b": "tree"
+    },
+    {
+     "id": "w08d6-s05",
+     "a": "can",
+     "b": "can't"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w08d6-p01",
+     "en": "Let me tell you about my week.",
+     "rw": "Reka nkubwire uko icyumweru cyanjye cyagenze.",
+     "say": "let mi TEL yu a-BAUT mai WIIK",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d6-p02",
+     "en": "Last week, I ...",
+     "rw": "Icyumweru gishize, ...",
+     "say": "LAST WIIK, ai",
+     "ex": {
+      "en": "Last week, I worked every day.",
+      "rw": "Icyumweru gishize, nakoze buri munsi."
+     }
+    },
+    {
+     "id": "w08d6-p03",
+     "en": "My customers like ...",
+     "rw": "Abakiriya banjye bakunda ...",
+     "say": "mai KAS-ta-merz LAIK",
+     "ex": {
+      "en": "My customers like my prices.",
+      "rw": "Abakiriya banjye bakunda ibiciro byanjye."
+     },
+     "check": true
+    },
+    {
+     "id": "w08d6-p04",
+     "en": "Next week, I'm going to ...",
+     "rw": "Icyumweru gitaha, ngiye ...",
+     "say": "NEKST WIIK, aim GO-ing tu",
+     "ex": {
+      "en": "Next week, I'm going to visit my mother.",
+      "rw": "Icyumweru gitaha, ngiye gusura mama."
+     },
+     "check": true
+    },
+    {
+     "id": "w08d6-p05",
+     "en": "Every morning, I ...",
+     "rw": "Buri gitondo, ...",
+     "say": "EV-ri MOR-ning, ai",
+     "ex": {
+      "en": "Every morning, I open the shop.",
+      "rw": "Buri gitondo, mfungura iduka."
+     }
+    },
+    {
+     "id": "w08d6-p06",
+     "en": "On Sundays, I ...",
+     "rw": "Ku cyumweru, ...",
+     "say": "an SAN-deiz, ai",
+     "ex": {
+      "en": "On Sundays, I rest.",
+      "rw": "Ku cyumweru, ndaruhuka."
+     },
+     "check": true
+    },
+    {
+     "id": "w08d6-p07",
+     "en": "In the future, I want to ...",
+     "rw": "Mu bihe biri imbere, ndashaka ...",
+     "say": "in dha FYUU-cer, ai want tu",
+     "ex": {
+      "en": "In the future, I want to open a big shop.",
+      "rw": "Mu bihe biri imbere, ndashaka gufungura iduka rinini."
+     },
+     "check": true
+    },
+    {
+     "id": "w08d6-p08",
+     "en": "I'm proud of my work.",
+     "rw": "Nterwa ishema n'akazi kanjye.",
+     "say": "aim PRAUD av mai WERK",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d6-p09",
+     "en": "That's all from me.",
+     "rw": "Ni ibyo gusa kuri jye.",
+     "say": "dhats OL fram MI",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w08d6-p10",
+     "en": "Any questions?",
+     "rw": "Hari ibibazo?",
+     "say": "E-ni KWES-canz",
+     "ex": null,
+     "also": [
+      "Do you have any questions?"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w08d6-d01",
+     "who": "Grace",
+     "en": "Benia, tell me about your week.",
+     "rw": "Benia, mbwira uko icyumweru cyawe cyagenze.",
+     "check": true
+    },
+    {
+     "id": "w08d6-d02",
+     "who": "Benia",
+     "en": "Let me tell you about my week. Last week, I worked every day.",
+     "rw": "Reka nkubwire uko icyumweru cyanjye cyagenze. Icyumweru gishize, nakoze buri munsi.",
+     "check": true
+    },
+    {
+     "id": "w08d6-d03",
+     "who": "Grace",
+     "en": "What do you sell?",
+     "rw": "Ucuruza iki?"
+    },
+    {
+     "id": "w08d6-d04",
+     "who": "Benia",
+     "en": "I sell rice, beans and sugar. My customers like my prices.",
+     "rw": "Ncuruza umuceri, ibishyimbo n'isukari. Abakiriya banjye bakunda ibiciro byanjye.",
+     "check": true
+    },
+    {
+     "id": "w08d6-d05",
+     "who": "Grace",
+     "en": "And next week?",
+     "rw": "Naho icyumweru gitaha?"
+    },
+    {
+     "id": "w08d6-d06",
+     "who": "Benia",
+     "en": "Next week, I'm going to visit my mother. In the future, I want to open a big shop.",
+     "rw": "Icyumweru gitaha, ngiye gusura mama. Mu bihe biri imbere, ndashaka gufungura iduka rinini.",
+     "check": true
+    },
+    {
+     "id": "w08d6-d07",
+     "who": "Grace",
+     "en": "Great!",
+     "rw": "Ni byiza!"
+    },
+    {
+     "id": "w08d6-d08",
+     "who": "Benia",
+     "en": "I'm proud of my work. That's all from me. Any questions?",
+     "rw": "Nterwa ishema n'akazi kanjye. Ni ibyo gusa kuri jye. Hari ibibazo?",
+     "check": true
+    }
+   ]
+  }
+ ],
+ "gate": {
+  "rw": "Ifate amajwi iminota ibiri mu Cyongereza: icyumweru gishize, akazi kawe, n'ibyo uteganya gukora icyumweru gitaha. Hanyuma ubyumvishe Chris.",
+  "en": "Record yourself for two minutes: last week, your work, and your plans for next week. Then play it to Chris.",
+  "model": "Let me tell you about my week. Last week, I worked every day. I opened the shop at eight. I sold rice, beans and sugar. On Saturday, a customer wanted a big discount! On Sunday, I went to church and I visited friends. It was fun. Next week, I'm going to visit my mother. In the future, I want to open a big shop. I'm proud of my work. Thank you for listening!",
+  "check": true
+ }
+}

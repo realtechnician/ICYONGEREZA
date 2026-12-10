@@ -1,0 +1,1056 @@
+{
+ "week": 6,
+ "title": {
+  "en": "My shop",
+  "rw": "Iduka ryanjye"
+ },
+ "days": [
+  {
+   "id": "w06d1",
+   "week": 6,
+   "day": 1,
+   "title": {
+    "en": "Ordering from a supplier",
+    "rw": "Gutumiza ku muranguza"
+   },
+   "sound": "rl",
+   "pairs": [
+    {
+     "id": "w06d1-s01",
+     "a": "fly",
+     "b": "fry"
+    },
+    {
+     "id": "w06d1-s02",
+     "a": "cloud",
+     "b": "crowd"
+    },
+    {
+     "id": "w06d1-s03",
+     "a": "belly",
+     "b": "berry"
+    },
+    {
+     "id": "w06d1-s04",
+     "a": "lamp",
+     "b": "ramp"
+    },
+    {
+     "id": "w06d1-s05",
+     "a": "flame",
+     "b": "frame"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w06d1-p01",
+     "en": "We need more sugar.",
+     "rw": "Dukeneye izindi sukari.",
+     "say": "wi NIID mor SHU-ger",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d1-p02",
+     "en": "The sugar is finished.",
+     "rw": "Isukari yashize.",
+     "say": "dha SHU-ger iz FI-nisht",
+     "ex": null
+    },
+    {
+     "id": "w06d1-p03",
+     "en": "I'll call the supplier.",
+     "rw": "Ndahamagara umuranguza.",
+     "say": "ail KOL dha sa-PLAI-er",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d1-p04",
+     "en": "I want to order ...",
+     "rw": "Ndashaka gutumiza ...",
+     "say": "ai want tu OR-der",
+     "ex": {
+      "en": "I want to order ten bags of rice.",
+      "rw": "Ndashaka gutumiza imifuka icumi y'umuceri."
+     }
+    },
+    {
+     "id": "w06d1-p05",
+     "en": "When can you deliver?",
+     "rw": "Muzabizana ryari?",
+     "say": "wen kan yu di-LI-ver",
+     "ex": null,
+     "check": true,
+     "also": [
+      "When can you bring it?"
+     ]
+    },
+    {
+     "id": "w06d1-p06",
+     "en": "tomorrow morning",
+     "rw": "ejo mu gitondo",
+     "say": "tu-MA-ro MOR-ning",
+     "ex": null
+    },
+    {
+     "id": "w06d1-p07",
+     "en": "How much is a bag of rice?",
+     "rw": "Umufuka w'umuceri ni angahe?",
+     "say": "hau MAC iz a BAG av RAIS",
+     "ex": null
+    },
+    {
+     "id": "w06d1-p08",
+     "en": "a bag / a box / a bottle",
+     "rw": "umufuka / ikarito / icupa",
+     "say": "a BAG / a BAKS / a BA-tl",
+     "ex": null
+    },
+    {
+     "id": "w06d1-p09",
+     "en": "I'll pay on delivery.",
+     "rw": "Nzishyura nimbibona.",
+     "say": "ail PEI an di-LI-va-ri",
+     "ex": null,
+     "check": true,
+     "also": [
+      "I'll pay when it arrives."
+     ]
+    },
+    {
+     "id": "w06d1-p10",
+     "en": "Please send me the invoice.",
+     "rw": "Nyoherereza fagitire.",
+     "say": "pliiz SEND mi dhi IN-vois",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Please send me the bill."
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d1-d01",
+     "who": "Benia",
+     "en": "Hello, this is Benia. I want to order rice.",
+     "rw": "Muraho, ni Benia. Ndashaka gutumiza umuceri."
+    },
+    {
+     "id": "w06d1-d02",
+     "who": "Supplier",
+     "en": "Good. How many bags?",
+     "rw": "Ni byiza. Imifuka ingahe?"
+    },
+    {
+     "id": "w06d1-d03",
+     "who": "Benia",
+     "en": "Ten bags. How much is a bag of rice?",
+     "rw": "Imifuka icumi. Umufuka w'umuceri ni angahe?"
+    },
+    {
+     "id": "w06d1-d04",
+     "who": "Supplier",
+     "en": "Thirty thousand francs.",
+     "rw": "Amafaranga ibihumbi mirongo itatu."
+    },
+    {
+     "id": "w06d1-d05",
+     "who": "Benia",
+     "en": "OK. When can you deliver?",
+     "rw": "Sawa. Muzabizana ryari?",
+     "check": true
+    },
+    {
+     "id": "w06d1-d06",
+     "who": "Supplier",
+     "en": "Tomorrow morning.",
+     "rw": "Ejo mu gitondo."
+    },
+    {
+     "id": "w06d1-d07",
+     "who": "Benia",
+     "en": "Good. I'll pay on delivery. Please send me the invoice.",
+     "rw": "Ni byiza. Nzishyura nimbibona. Nyoherereza fagitire.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w06d2",
+   "week": 6,
+   "day": 2,
+   "title": {
+    "en": "Some, any and how much",
+    "rw": "Some, any na bingahe"
+   },
+   "sound": "ship-sheep",
+   "pairs": [
+    {
+     "id": "w06d2-s01",
+     "a": "fit",
+     "b": "feet"
+    },
+    {
+     "id": "w06d2-s02",
+     "a": "mill",
+     "b": "meal"
+    },
+    {
+     "id": "w06d2-s03",
+     "a": "hill",
+     "b": "heal"
+    },
+    {
+     "id": "w06d2-s04",
+     "a": "pill",
+     "b": "peel"
+    },
+    {
+     "id": "w06d2-s05",
+     "a": "lick",
+     "b": "leak"
+    }
+   ],
+   "grammar_rw": "Ibintu bimwe birabarwa (one egg, two eggs), ibindi ntibibarwa (sugar, rice, water, money). Ku bitabarwa ntidukoresha \"a\" cyangwa -s: \"some sugar\", si \"a sugar\". Kubaza: How many eggs? (bibarwa) / How much sugar? (bitabarwa). SOME mu nteruro yemeza, ANY mu kibazo no mu nteruro ihakana: Do you have any eggs? We don't have any milk.",
+   "items": [
+    {
+     "id": "w06d2-p01",
+     "en": "some bread",
+     "rw": "umugati",
+     "say": "sam BRED",
+     "ex": {
+      "en": "I'd like some bread.",
+      "rw": "Ndashaka umugati."
+     },
+     "also": [
+      "bread"
+     ]
+    },
+    {
+     "id": "w06d2-p02",
+     "en": "Do you have any eggs?",
+     "rw": "Mufite amagi?",
+     "say": "du yu hav E-ni EGZ",
+     "ex": null,
+     "also": [
+      "Have you got any eggs?"
+     ]
+    },
+    {
+     "id": "w06d2-p03",
+     "en": "We don't have any milk.",
+     "rw": "Nta mata dufite.",
+     "say": "wi dont hav E-ni MILK",
+     "ex": null
+    },
+    {
+     "id": "w06d2-p04",
+     "en": "How many eggs?",
+     "rw": "Amagi angahe?",
+     "say": "hau ME-ni EGZ",
+     "ex": null
+    },
+    {
+     "id": "w06d2-p05",
+     "en": "How much sugar?",
+     "rw": "Isukari ingana iki?",
+     "say": "hau MAC SHU-ger",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d2-p06",
+     "en": "a packet of salt",
+     "rw": "ipaki y'umunyu",
+     "say": "a PA-kit av SOLT",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d2-p07",
+     "en": "a bottle of water",
+     "rw": "icupa ry'amazi",
+     "say": "a BA-tl av WA-ter",
+     "ex": null
+    },
+    {
+     "id": "w06d2-p08",
+     "en": "a litre of oil",
+     "rw": "litiro y'amavuta",
+     "say": "a LII-ter av OIL",
+     "ex": null,
+     "check": true,
+     "also": [
+      "a liter of oil"
+     ]
+    },
+    {
+     "id": "w06d2-p09",
+     "en": "half a kilo",
+     "rw": "igice cy'ikilo",
+     "say": "HAF a KII-lo",
+     "ex": null
+    },
+    {
+     "id": "w06d2-p10",
+     "en": "a dozen eggs",
+     "rw": "amagi cumi n'abiri",
+     "say": "a DA-zan EGZ",
+     "ex": null,
+     "also": [
+      "twelve eggs"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d2-d01",
+     "who": "Customer",
+     "en": "Good morning. Do you have any eggs?",
+     "rw": "Mwaramutse. Mufite amagi?"
+    },
+    {
+     "id": "w06d2-d02",
+     "who": "Benia",
+     "en": "Yes. How many eggs?",
+     "rw": "Yego. Amagi angahe?"
+    },
+    {
+     "id": "w06d2-d03",
+     "who": "Customer",
+     "en": "A dozen, please. And some bread.",
+     "rw": "Cumi n'abiri. N'umugati.",
+     "check": true
+    },
+    {
+     "id": "w06d2-d04",
+     "who": "Benia",
+     "en": "Here you are. Anything else?",
+     "rw": "Akira. Hari ikindi?",
+     "check": true
+    },
+    {
+     "id": "w06d2-d05",
+     "who": "Customer",
+     "en": "A bottle of water and half a kilo of sugar.",
+     "rw": "Icupa ry'amazi n'igice cy'ikilo cy'isukari."
+    },
+    {
+     "id": "w06d2-d06",
+     "who": "Benia",
+     "en": "Sorry, we don't have any water today.",
+     "rw": "Mbabarira, uyu munsi nta mazi dufite."
+    },
+    {
+     "id": "w06d2-d07",
+     "who": "Customer",
+     "en": "No problem. How much is that?",
+     "rw": "Nta kibazo. Ni angahe byose?",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w06d3",
+   "week": 6,
+   "day": 3,
+   "title": {
+    "en": "Cheaper, better, the best",
+    "rw": "Bihendutse kurusha"
+   },
+   "sound": "schwa",
+   "pairs": [
+    {
+     "id": "w06d3-s01",
+     "a": "cheap",
+     "b": "cheaper"
+    },
+    {
+     "id": "w06d3-s02",
+     "a": "big",
+     "b": "bigger"
+    },
+    {
+     "id": "w06d3-s03",
+     "a": "small",
+     "b": "smaller"
+    },
+    {
+     "id": "w06d3-s04",
+     "a": "old",
+     "b": "older"
+    },
+    {
+     "id": "w06d3-s05",
+     "a": "fast",
+     "b": "faster"
+    }
+   ],
+   "grammar_rw": "Kugereranya ibintu bibiri: ongeraho -ER na THAN: cheap → cheaper than (bihendutse kurusha). big → bigger than. Amagambo maremare akoresha MORE: expensive → more expensive than. Ku kintu kiruta ibindi byose: THE + -EST: the cheapest, the biggest, the most expensive. Bidasanzwe: good → better → the best; bad → worse → the worst.",
+   "items": [
+    {
+     "id": "w06d3-p01",
+     "en": "cheaper than",
+     "rw": "bihendutse kurusha",
+     "say": "CII-per dhan",
+     "ex": {
+      "en": "Rice is cheaper than meat.",
+      "rw": "Umuceri urahendutse kurusha inyama."
+     }
+    },
+    {
+     "id": "w06d3-p02",
+     "en": "more expensive than",
+     "rw": "bihenze kurusha",
+     "say": "mor ik-SPEN-siv dhan",
+     "ex": {
+      "en": "Meat is more expensive than rice.",
+      "rw": "Inyama zirahenze kurusha umuceri."
+     }
+    },
+    {
+     "id": "w06d3-p03",
+     "en": "bigger / smaller",
+     "rw": "kinini kurusha / gito kurusha",
+     "say": "BI-ger / SMO-ler",
+     "ex": {
+      "en": "This bag is bigger.",
+      "rw": "Iki gikapu ni kinini kurusha."
+     }
+    },
+    {
+     "id": "w06d3-p04",
+     "en": "better",
+     "rw": "byiza kurusha",
+     "say": "BE-ter",
+     "ex": {
+      "en": "This one is better.",
+      "rw": "Iki ni cyiza kurusha."
+     },
+     "check": true
+    },
+    {
+     "id": "w06d3-p05",
+     "en": "the best",
+     "rw": "cyiza kuruta ibindi byose",
+     "say": "dha BEST",
+     "ex": {
+      "en": "This is the best rice.",
+      "rw": "Uyu ni wo muceri mwiza kuruta iyindi."
+     },
+     "check": true
+    },
+    {
+     "id": "w06d3-p06",
+     "en": "the cheapest",
+     "rw": "gihendutse kuruta ibindi",
+     "say": "dha CII-pist",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d3-p07",
+     "en": "Which is better?",
+     "rw": "Ni ikihe cyiza kurusha ikindi?",
+     "say": "wic iz BE-ter",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d3-p08",
+     "en": "It lasts longer.",
+     "rw": "Kimara igihe kirekire.",
+     "say": "it LASTS LON-ger",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d3-p09",
+     "en": "I recommend this one.",
+     "rw": "Ndakugira inama yo gufata iki.",
+     "say": "ai re-ka-MEND DHIS wan",
+     "ex": null,
+     "check": true,
+     "also": [
+      "I suggest this one."
+     ]
+    },
+    {
+     "id": "w06d3-p10",
+     "en": "Good choice!",
+     "rw": "Wahisemo neza!",
+     "say": "gud COIS",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d3-d01",
+     "who": "Customer",
+     "en": "Which rice is better, this one or that one?",
+     "rw": "Ni uwuhe muceri mwiza kurusha, uyu cyangwa uriya?",
+     "check": true
+    },
+    {
+     "id": "w06d3-d02",
+     "who": "Benia",
+     "en": "This one is more expensive, but it's better.",
+     "rw": "Uyu urahenze kurusha, ariko ni mwiza kurusha.",
+     "check": true
+    },
+    {
+     "id": "w06d3-d03",
+     "who": "Customer",
+     "en": "And that one?",
+     "rw": "Naho uriya?"
+    },
+    {
+     "id": "w06d3-d04",
+     "who": "Benia",
+     "en": "That one is cheaper. But I recommend this one. It's the best rice in my shop.",
+     "rw": "Uriya urahendutse kurusha. Ariko ndakugira inama yo gufata uyu. Ni wo muceri mwiza kuruta iyindi mu iduka ryanjye.",
+     "check": true
+    },
+    {
+     "id": "w06d3-d05",
+     "who": "Customer",
+     "en": "OK, I'll take the best!",
+     "rw": "Sawa, ndafata mwiza kuruta iyindi!",
+     "check": true
+    },
+    {
+     "id": "w06d3-d06",
+     "who": "Benia",
+     "en": "Good choice!",
+     "rw": "Wahisemo neza!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w06d4",
+   "week": 6,
+   "day": 4,
+   "title": {
+    "en": "A problem with something",
+    "rw": "Ikibazo ku cyo waguze"
+   },
+   "sound": "cat-cut",
+   "pairs": [
+    {
+     "id": "w06d4-s01",
+     "a": "bad",
+     "b": "bud"
+    },
+    {
+     "id": "w06d4-s02",
+     "a": "rag",
+     "b": "rug"
+    },
+    {
+     "id": "w06d4-s03",
+     "a": "ban",
+     "b": "bun"
+    },
+    {
+     "id": "w06d4-s04",
+     "a": "lack",
+     "b": "luck"
+    },
+    {
+     "id": "w06d4-s05",
+     "a": "staff",
+     "b": "stuff"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w06d4-p01",
+     "en": "There's a problem.",
+     "rw": "Hari ikibazo.",
+     "say": "dherz a PRA-blam",
+     "ex": null
+    },
+    {
+     "id": "w06d4-p02",
+     "en": "It's broken.",
+     "rw": "Byarapfuye.",
+     "say": "its BRO-kan",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "Byangiritse."
+     ]
+    },
+    {
+     "id": "w06d4-p03",
+     "en": "It doesn't work.",
+     "rw": "Ntibikora.",
+     "say": "it DA-zant WERK",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d4-p04",
+     "en": "Can I change it?",
+     "rw": "Nshobora kubihindura?",
+     "say": "kan ai CEINJ it",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Can I exchange it?"
+     ]
+    },
+    {
+     "id": "w06d4-p05",
+     "en": "Do you have the receipt?",
+     "rw": "Ufite fagitire?",
+     "say": "du yu hav dha ri-SIIT",
+     "ex": null
+    },
+    {
+     "id": "w06d4-p06",
+     "en": "I'm sorry about that.",
+     "rw": "Mbabarira kuri ibyo.",
+     "say": "aim SA-ri a-BAUT dhat",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Sorry about that."
+     ]
+    },
+    {
+     "id": "w06d4-p07",
+     "en": "I'll give you a new one.",
+     "rw": "Ndaguha ikindi gishya.",
+     "say": "ail GIV yu a NUU wan",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d4-p08",
+     "en": "I want my money back.",
+     "rw": "Nsubiza amafaranga yanjye.",
+     "say": "ai want mai MA-ni BAK",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d4-p09",
+     "en": "Let me check.",
+     "rw": "Reka ndebe.",
+     "say": "let mi CEK",
+     "ex": null
+    },
+    {
+     "id": "w06d4-p10",
+     "en": "Thank you for your patience.",
+     "rw": "Murakoze kwihangana.",
+     "say": "THANK yu for yor PEI-shans",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d4-d01",
+     "who": "Customer",
+     "en": "Excuse me, there's a problem. This radio doesn't work.",
+     "rw": "Imbabazi, hari ikibazo. Iyi radiyo ntikora.",
+     "check": true
+    },
+    {
+     "id": "w06d4-d02",
+     "who": "Benia",
+     "en": "I'm sorry about that. Do you have the receipt?",
+     "rw": "Mbabarira kuri ibyo. Ufite fagitire?",
+     "check": true
+    },
+    {
+     "id": "w06d4-d03",
+     "who": "Customer",
+     "en": "Yes, here it is.",
+     "rw": "Yego, ngiyi.",
+     "check": true
+    },
+    {
+     "id": "w06d4-d04",
+     "who": "Benia",
+     "en": "Let me check. Yes, it's broken.",
+     "rw": "Reka ndebe. Yego, yarapfuye.",
+     "check": true
+    },
+    {
+     "id": "w06d4-d05",
+     "who": "Customer",
+     "en": "Can I change it?",
+     "rw": "Nshobora kuyihindura?",
+     "check": true
+    },
+    {
+     "id": "w06d4-d06",
+     "who": "Benia",
+     "en": "Of course. I'll give you a new one.",
+     "rw": "Birumvikana. Ndaguha indi nshya.",
+     "check": true
+    },
+    {
+     "id": "w06d4-d07",
+     "who": "Customer",
+     "en": "Thank you!",
+     "rw": "Murakoze!"
+    },
+    {
+     "id": "w06d4-d08",
+     "who": "Benia",
+     "en": "Thank you for your patience.",
+     "rw": "Murakoze kwihangana."
+    }
+   ]
+  },
+  {
+   "id": "w06d5",
+   "week": 6,
+   "day": 5,
+   "title": {
+    "en": "Where is your shop?",
+    "rw": "Iduka ryawe riri he?"
+   },
+   "sound": "rl",
+   "pairs": [
+    {
+     "id": "w06d5-s01",
+     "a": "blush",
+     "b": "brush"
+    },
+    {
+     "id": "w06d5-s02",
+     "a": "flight",
+     "b": "fright"
+    },
+    {
+     "id": "w06d5-s03",
+     "a": "low",
+     "b": "row"
+    },
+    {
+     "id": "w06d5-s04",
+     "a": "lime",
+     "b": "rhyme"
+    },
+    {
+     "id": "w06d5-s05",
+     "a": "loyal",
+     "b": "royal"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w06d5-p01",
+     "en": "next to the church",
+     "rw": "iruhande rw'urusengero",
+     "say": "nekst tu dha CERC",
+     "ex": null
+    },
+    {
+     "id": "w06d5-p02",
+     "en": "opposite the bank",
+     "rw": "ahateganye na banki",
+     "say": "A-pa-zit dha BANK",
+     "ex": null,
+     "check": true,
+     "also": [
+      "across from the bank"
+     ]
+    },
+    {
+     "id": "w06d5-p03",
+     "en": "between the school and the pharmacy",
+     "rw": "hagati y'ishuri na farumasi",
+     "say": "bi-TWIIN dha SKUUL and dha FAR-ma-si",
+     "ex": null
+    },
+    {
+     "id": "w06d5-p04",
+     "en": "behind the market",
+     "rw": "inyuma y'isoko",
+     "say": "bi-HAIND dha MAR-kit",
+     "ex": null
+    },
+    {
+     "id": "w06d5-p05",
+     "en": "in front of the bus stop",
+     "rw": "imbere y'aho bisi zihagarara",
+     "say": "in FRANT av dha BAS stap",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d5-p06",
+     "en": "on the corner",
+     "rw": "ku nguni",
+     "say": "an dha KOR-ner",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d5-p07",
+     "en": "It's on the main road.",
+     "rw": "Riri ku muhanda munini.",
+     "say": "its an dha MEIN ROD",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d5-p08",
+     "en": "Turn at the petrol station.",
+     "rw": "Kata kuri sitasiyo ya lisansi.",
+     "say": "TERN at dha PE-tral STEI-shan",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Turn at the gas station."
+     ]
+    },
+    {
+     "id": "w06d5-p09",
+     "en": "You can't miss it.",
+     "rw": "Urahita uribona.",
+     "say": "yu kant MIS it",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d5-p10",
+     "en": "Call me when you arrive.",
+     "rw": "Uzampamagare nugera.",
+     "say": "kol mi wen yu a-RAIV",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d5-d01",
+     "who": "Customer",
+     "en": "Hello, Benia? I want to visit your shop. Where is it?",
+     "rw": "Muraho, Benia? Ndashaka gusura iduka ryawe. Riri he?",
+     "check": true
+    },
+    {
+     "id": "w06d5-d02",
+     "who": "Benia",
+     "en": "It's on the main road, next to the church.",
+     "rw": "Riri ku muhanda munini, iruhande rw'urusengero.",
+     "check": true
+    },
+    {
+     "id": "w06d5-d03",
+     "who": "Customer",
+     "en": "Next to the church? Opposite the bank?",
+     "rw": "Iruhande rw'urusengero? Ahateganye na banki?",
+     "check": true
+    },
+    {
+     "id": "w06d5-d04",
+     "who": "Benia",
+     "en": "Yes! Between the church and the pharmacy.",
+     "rw": "Yego! Hagati y'urusengero na farumasi.",
+     "check": true
+    },
+    {
+     "id": "w06d5-d05",
+     "who": "Customer",
+     "en": "Great. I'm on a moto now.",
+     "rw": "Ni byiza. Ubu ndi kuri moto.",
+     "check": true
+    },
+    {
+     "id": "w06d5-d06",
+     "who": "Benia",
+     "en": "Turn at the petrol station. You can't miss it. Call me when you arrive.",
+     "rw": "Kata kuri sitasiyo ya lisansi. Urahita uribona. Uzampamagare nugera.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w06d6",
+   "week": 6,
+   "day": 6,
+   "title": {
+    "en": "Messages to customers",
+    "rw": "Ubutumwa ku bakiriya"
+   },
+   "sound": "clusters",
+   "pairs": [
+    {
+     "id": "w06d6-s01",
+     "a": "blow",
+     "b": "below"
+    },
+    {
+     "id": "w06d6-s02",
+     "a": "sport",
+     "b": "support"
+    },
+    {
+     "id": "w06d6-s03",
+     "a": "train",
+     "b": "terrain"
+    },
+    {
+     "id": "w06d6-s04",
+     "a": "drive",
+     "b": "derive"
+    },
+    {
+     "id": "w06d6-s05",
+     "a": "plate",
+     "b": "palate"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w06d6-p01",
+     "en": "Your order is ready.",
+     "rw": "Ibyo watumije biteguye.",
+     "say": "yor OR-der iz RE-di",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p02",
+     "en": "You can pick it up today.",
+     "rw": "Ushobora kuza kubitwara uyu munsi.",
+     "say": "yu kan pik it AP tu-DEI",
+     "ex": null,
+     "check": true,
+     "also": [
+      "You can collect it today."
+     ]
+    },
+    {
+     "id": "w06d6-p03",
+     "en": "We are open until seven.",
+     "rw": "Turafunguye kugeza saa moya.",
+     "say": "wi ar O-pan an-TIL SE-van",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p04",
+     "en": "New stock has arrived!",
+     "rw": "Ibicuruzwa bishya byageze!",
+     "say": "nuu STAK haz a-RAIVD",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p05",
+     "en": "a special price this week",
+     "rw": "igiciro cyihariye muri iki cyumweru",
+     "say": "a SPE-shal PRAIS dhis WIIK",
+     "ex": null
+    },
+    {
+     "id": "w06d6-p06",
+     "en": "Thank you for your order.",
+     "rw": "Murakoze gutumiza.",
+     "say": "THANK yu for yor OR-der",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p07",
+     "en": "Please reply to confirm.",
+     "rw": "Nyamuneka subiza wemeze.",
+     "say": "pliiz ri-PLAI tu kan-FERM",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p08",
+     "en": "Best regards, Benia",
+     "rw": "Mbifurije ibyiza, Benia",
+     "say": "best ri-GARDZ, Benia",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w06d6-p09",
+     "en": "Hi Grace,",
+     "rw": "Muraho Grace,",
+     "say": "HAI Grace",
+     "ex": null,
+     "also": [
+      "Hello Grace,",
+      "Dear Grace,"
+     ]
+    },
+    {
+     "id": "w06d6-p10",
+     "en": "See you soon.",
+     "rw": "Tuzabonana vuba.",
+     "say": "SII yu SUUN",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w06d6-d01",
+     "who": "Benia",
+     "en": "Hi Grace, your order is ready.",
+     "rw": "Muraho Grace, ibyo watumije biteguye.",
+     "check": true
+    },
+    {
+     "id": "w06d6-d02",
+     "who": "Grace",
+     "en": "Thank you! When can I pick it up?",
+     "rw": "Murakoze! Nshobora kuza kubitwara ryari?",
+     "check": true
+    },
+    {
+     "id": "w06d6-d03",
+     "who": "Benia",
+     "en": "You can pick it up today. We are open until seven.",
+     "rw": "Ushobora kuza kubitwara uyu munsi. Turafunguye kugeza saa moya.",
+     "check": true
+    },
+    {
+     "id": "w06d6-d04",
+     "who": "Grace",
+     "en": "Great. I'll come at five.",
+     "rw": "Ni byiza. Nzaza saa kumi n'imwe."
+    },
+    {
+     "id": "w06d6-d05",
+     "who": "Benia",
+     "en": "Perfect. New stock has arrived, too. There's a special price this week!",
+     "rw": "Ni byiza cyane. N'ibicuruzwa bishya byageze. Hari igiciro cyihariye muri iki cyumweru!",
+     "check": true
+    },
+    {
+     "id": "w06d6-d06",
+     "who": "Grace",
+     "en": "Wonderful. See you soon.",
+     "rw": "Ni byiza cyane. Tuzabonana vuba."
+    },
+    {
+     "id": "w06d6-d07",
+     "who": "Benia",
+     "en": "Thank you for your order. Best regards, Benia.",
+     "rw": "Murakoze gutumiza. Mbifurije ibyiza, Benia.",
+     "check": true
+    }
+   ]
+  }
+ ]
+}

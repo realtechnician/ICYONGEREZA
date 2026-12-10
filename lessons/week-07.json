@@ -1,0 +1,985 @@
+{
+ "week": 7,
+ "title": {
+  "en": "Yesterday",
+  "rw": "Ejo hashize"
+ },
+ "days": [
+  {
+   "id": "w07d1",
+   "week": 7,
+   "day": 1,
+   "title": {
+    "en": "I was, you were",
+    "rw": "Nari, wari"
+   },
+   "sound": "endings",
+   "pairs": [
+    {
+     "id": "w07d1-s01",
+     "a": "bite",
+     "b": "buy"
+    },
+    {
+     "id": "w07d1-s02",
+     "a": "boat",
+     "b": "bow"
+    },
+    {
+     "id": "w07d1-s03",
+     "a": "seat",
+     "b": "see"
+    },
+    {
+     "id": "w07d1-s04",
+     "a": "made",
+     "b": "may"
+    },
+    {
+     "id": "w07d1-s05",
+     "a": "tight",
+     "b": "tie"
+    }
+   ],
+   "grammar_rw": "Ku byabaye kera, \"be\" ihinduka: I was, he was, she was, it was (umwe) / you were, we were, they were (benshi na \"you\"). Urugero: I was at the market yesterday. They were happy. Ikibazo: Were you at home? Was she sick?",
+   "items": [
+    {
+     "id": "w07d1-p01",
+     "en": "I was at the market.",
+     "rw": "Nari ku isoko.",
+     "say": "ai waz at dha MAR-kit",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p02",
+     "en": "Where were you yesterday?",
+     "rw": "Ejo wari he?",
+     "say": "wer wer yu YES-ter-dei",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p03",
+     "en": "I was at home.",
+     "rw": "Nari mu rugo.",
+     "say": "ai waz at HOM",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p04",
+     "en": "She was sick.",
+     "rw": "Yari arwaye.",
+     "say": "shi waz SIK",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p05",
+     "en": "They were happy.",
+     "rw": "Bari bishimye.",
+     "say": "dhei wer HA-pi",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p06",
+     "en": "It was a good day.",
+     "rw": "Wari umunsi mwiza.",
+     "say": "it waz a gud DEI",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p07",
+     "en": "The shop was closed.",
+     "rw": "Iduka ryari rifunze.",
+     "say": "dha SHAP waz KLOZD",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p08",
+     "en": "Were you tired?",
+     "rw": "Wari unaniwe?",
+     "say": "wer yu TAI-erd",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d1-p09",
+     "en": "last week",
+     "rw": "icyumweru gishize",
+     "say": "LAST WIIK",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p10",
+     "en": "last night",
+     "rw": "ejo nijoro",
+     "say": "LAST NAIT",
+     "ex": null
+    },
+    {
+     "id": "w07d1-p11",
+     "en": "two days ago",
+     "rw": "hashize iminsi ibiri",
+     "say": "tuu DEIZ a-GO",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d1-d01",
+     "who": "Grace",
+     "en": "Benia, where were you yesterday?",
+     "rw": "Benia, ejo wari he?"
+    },
+    {
+     "id": "w07d1-d02",
+     "who": "Benia",
+     "en": "I was at the market. The shop was closed.",
+     "rw": "Nari ku isoko. Iduka ryari rifunze."
+    },
+    {
+     "id": "w07d1-d03",
+     "who": "Grace",
+     "en": "And last night? I called you.",
+     "rw": "Naho ejo nijoro? Naraguhamagaye.",
+     "check": true
+    },
+    {
+     "id": "w07d1-d04",
+     "who": "Benia",
+     "en": "Sorry, I was very tired. I was at home.",
+     "rw": "Mbabarira, nari nananiwe cyane. Nari mu rugo.",
+     "check": true
+    },
+    {
+     "id": "w07d1-d05",
+     "who": "Grace",
+     "en": "Were the children OK?",
+     "rw": "Abana bari bameze neza?",
+     "check": true
+    },
+    {
+     "id": "w07d1-d06",
+     "who": "Benia",
+     "en": "Yes, they were happy. It was a good day.",
+     "rw": "Yego, bari bishimye. Wari umunsi mwiza."
+    }
+   ]
+  },
+  {
+   "id": "w07d2",
+   "week": 7,
+   "day": 2,
+   "title": {
+    "en": "I worked, I opened",
+    "rw": "Nakoze, narafunguye"
+   },
+   "sound": "ed",
+   "pairs": [
+    {
+     "id": "w07d2-s01",
+     "a": "open",
+     "b": "opened"
+    },
+    {
+     "id": "w07d2-s02",
+     "a": "cook",
+     "b": "cooked"
+    },
+    {
+     "id": "w07d2-s03",
+     "a": "call",
+     "b": "called"
+    },
+    {
+     "id": "w07d2-s04",
+     "a": "ask",
+     "b": "asked"
+    },
+    {
+     "id": "w07d2-s05",
+     "a": "stop",
+     "b": "stopped"
+    }
+   ],
+   "grammar_rw": "Ku byabaye, inshinga nyinshi zongeraho -ED: work → worked, open → opened, cook → cooked. Ntuvuge \"workedi\": -ED akenshi ni ijwi rito t cyangwa d: workT, openD. Nyuma ya t cyangwa d gusa ni bwo -ed yumvikana nk'umugemo: wanted (WAN-tid), needed (NII-did).",
+   "items": [
+    {
+     "id": "w07d2-p01",
+     "en": "I worked all day.",
+     "rw": "Nakoze umunsi wose.",
+     "say": "ai WERKT ol DEI",
+     "ex": null
+    },
+    {
+     "id": "w07d2-p02",
+     "en": "I opened the shop at eight.",
+     "rw": "Nafunguye iduka saa mbiri.",
+     "say": "ai O-pand dha SHAP at EIT",
+     "ex": null
+    },
+    {
+     "id": "w07d2-p03",
+     "en": "She cooked dinner.",
+     "rw": "Yatetse ifunguro rya nimugoroba.",
+     "say": "shi KUKT DI-ner",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d2-p04",
+     "en": "We watched TV.",
+     "rw": "Twarebye televiziyo.",
+     "say": "wi WACT tii-VII",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d2-p05",
+     "en": "He called me.",
+     "rw": "Yarampamagaye.",
+     "say": "hi KOLD mi",
+     "ex": null
+    },
+    {
+     "id": "w07d2-p06",
+     "en": "I visited my mother.",
+     "rw": "Nasuye mama.",
+     "say": "ai VI-zi-tid mai MA-dher",
+     "ex": null
+    },
+    {
+     "id": "w07d2-p07",
+     "en": "The customer wanted a discount.",
+     "rw": "Umukiriya yashakaga kugabanyirizwa.",
+     "say": "dha KAS-ta-mer WAN-tid a DIS-kaunt",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d2-p08",
+     "en": "It rained all morning.",
+     "rw": "Imvura yaguye mu gitondo cyose.",
+     "say": "it REIND ol MOR-ning",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d2-p09",
+     "en": "I cleaned the shop.",
+     "rw": "Nasukuye iduka.",
+     "say": "ai KLIIND dha SHAP",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d2-p10",
+     "en": "We closed late.",
+     "rw": "Twafunze bitinze.",
+     "say": "wi KLOZD LEIT",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d2-d01",
+     "who": "Grace",
+     "en": "What did you do yesterday?",
+     "rw": "Ejo wakoze iki?"
+    },
+    {
+     "id": "w07d2-d02",
+     "who": "Benia",
+     "en": "I worked all day. I opened the shop at eight.",
+     "rw": "Nakoze umunsi wose. Nafunguye iduka saa mbiri."
+    },
+    {
+     "id": "w07d2-d03",
+     "who": "Grace",
+     "en": "Was it busy?",
+     "rw": "Hari abakiriya benshi?",
+     "check": true
+    },
+    {
+     "id": "w07d2-d04",
+     "who": "Benia",
+     "en": "Yes! A customer wanted a big discount.",
+     "rw": "Yego! Umukiriya umwe yashakaga kugabanyirizwa cyane.",
+     "check": true
+    },
+    {
+     "id": "w07d2-d05",
+     "who": "Grace",
+     "en": "Ha! And in the evening?",
+     "rw": "Ha! Naho nimugoroba?",
+     "check": true
+    },
+    {
+     "id": "w07d2-d06",
+     "who": "Benia",
+     "en": "We closed late. Then I cooked dinner and we watched TV.",
+     "rw": "Twafunze bitinze. Hanyuma ntegura ifunguro, turareba televiziyo.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w07d3",
+   "week": 7,
+   "day": 3,
+   "title": {
+    "en": "I went, I bought",
+    "rw": "Nagiye, naguze"
+   },
+   "sound": "ed",
+   "pairs": [
+    {
+     "id": "w07d3-s01",
+     "a": "want",
+     "b": "wanted"
+    },
+    {
+     "id": "w07d3-s02",
+     "a": "need",
+     "b": "needed"
+    },
+    {
+     "id": "w07d3-s03",
+     "a": "visit",
+     "b": "visited"
+    },
+    {
+     "id": "w07d3-s04",
+     "a": "wait",
+     "b": "waited"
+    },
+    {
+     "id": "w07d3-s05",
+     "a": "start",
+     "b": "started"
+    }
+   ],
+   "grammar_rw": "Inshinga zimwe ntizikurikiza -ED; zifite uburyo bwazo bwihariye. Zige nk'amagambo mashya: go → went, buy → bought, sell → sold, have → had, see → saw, eat → ate, come → came, get → got, say → said, forget → forgot.",
+   "items": [
+    {
+     "id": "w07d3-p01",
+     "en": "I went to town.",
+     "rw": "Nagiye mu mujyi.",
+     "say": "ai WENT tu TAUN",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p02",
+     "en": "I bought a new phone.",
+     "rw": "Naguze telefoni nshya.",
+     "say": "ai BOT a nuu FON",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p03",
+     "en": "We sold a lot today.",
+     "rw": "Twacuruje byinshi uyu munsi.",
+     "say": "wi SOLD a LAT tu-DEI",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d3-p04",
+     "en": "I had a busy day.",
+     "rw": "Nagize umunsi w'akazi kenshi.",
+     "say": "ai HAD a BI-zi DEI",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d3-p05",
+     "en": "I saw Grace at church.",
+     "rw": "Nabonye Grace mu rusengero.",
+     "say": "ai SO Grace at CERC",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p06",
+     "en": "We ate rice and beans.",
+     "rw": "Twariye umuceri n'ibishyimbo.",
+     "say": "wi EIT RAIS and BIINZ",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p07",
+     "en": "She came to my shop.",
+     "rw": "Yaje ku iduka ryanjye.",
+     "say": "shi KEIM tu mai SHAP",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p08",
+     "en": "He got a new job.",
+     "rw": "Yabonye akazi gashya.",
+     "say": "hi GAT a nuu JAB",
+     "ex": null
+    },
+    {
+     "id": "w07d3-p09",
+     "en": "She said hello.",
+     "rw": "Yaramusuhuje.",
+     "say": "shi SED ha-LO",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d3-p10",
+     "en": "I forgot.",
+     "rw": "Nibagiwe.",
+     "say": "ai for-GAT",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d3-d01",
+     "who": "Benia",
+     "en": "Grace! I saw your husband in town.",
+     "rw": "Grace! Nabonye umugabo wawe mu mujyi."
+    },
+    {
+     "id": "w07d3-d02",
+     "who": "Grace",
+     "en": "Yes, he went to the bank. He got a new job!",
+     "rw": "Yego, yagiye kuri banki. Yabonye akazi gashya!",
+     "check": true
+    },
+    {
+     "id": "w07d3-d03",
+     "who": "Benia",
+     "en": "Wonderful! I went to town too. I bought a new phone.",
+     "rw": "Ni byiza cyane! Nanjye nagiye mu mujyi. Naguze telefoni nshya.",
+     "check": true
+    },
+    {
+     "id": "w07d3-d04",
+     "who": "Grace",
+     "en": "Nice! Did you sell a lot today?",
+     "rw": "Ni byiza! Wacuruje byinshi uyu munsi?",
+     "check": true
+    },
+    {
+     "id": "w07d3-d05",
+     "who": "Benia",
+     "en": "Yes, we sold a lot. I had a busy day.",
+     "rw": "Yego, twacuruje byinshi. Nagize umunsi w'akazi kenshi.",
+     "check": true
+    },
+    {
+     "id": "w07d3-d06",
+     "who": "Grace",
+     "en": "Me too. I forgot to eat lunch!",
+     "rw": "Nanjye. Nibagiwe kurya saa sita!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w07d4",
+   "week": 7,
+   "day": 4,
+   "title": {
+    "en": "Did you...?",
+    "rw": "Wa...?"
+   },
+   "sound": "ed",
+   "pairs": [
+    {
+     "id": "w07d4-s01",
+     "a": "call",
+     "b": "called"
+    },
+    {
+     "id": "w07d4-s02",
+     "a": "play",
+     "b": "played"
+    },
+    {
+     "id": "w07d4-s03",
+     "a": "clean",
+     "b": "cleaned"
+    },
+    {
+     "id": "w07d4-s04",
+     "a": "live",
+     "b": "lived"
+    },
+    {
+     "id": "w07d4-s05",
+     "a": "rain",
+     "b": "rained"
+    }
+   ],
+   "grammar_rw": "Ikibazo ku byabaye: DID + umuntu + inshinga isanzwe (nta -ED): Did you work? (si \"Did you worked?\"). Igisubizo: Yes, I did. / No, I didn't. Guhakana: I didn't go. She didn't buy it.",
+   "items": [
+    {
+     "id": "w07d4-p01",
+     "en": "Did you go to work?",
+     "rw": "Wagiye ku kazi?",
+     "say": "did yu go tu WERK",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p02",
+     "en": "Yes, I did.",
+     "rw": "Yego, nagiyeyo.",
+     "say": "yes, ai DID",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d4-p03",
+     "en": "No, I didn't.",
+     "rw": "Oya, sinagiyeyo.",
+     "say": "no, ai DI-dant",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d4-p04",
+     "en": "What did you buy?",
+     "rw": "Waguze iki?",
+     "say": "wat did yu BAI",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p05",
+     "en": "Where did you go?",
+     "rw": "Wagiye he?",
+     "say": "wer did yu GO",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p06",
+     "en": "When did she arrive?",
+     "rw": "Yageze ryari?",
+     "say": "wen did shi a-RAIV",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p07",
+     "en": "Did you sleep well?",
+     "rw": "Waryamye neza?",
+     "say": "did yu sliip WEL",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p08",
+     "en": "I didn't sleep well.",
+     "rw": "Sinaryamye neza.",
+     "say": "ai DI-dant sliip WEL",
+     "ex": null
+    },
+    {
+     "id": "w07d4-p09",
+     "en": "He didn't call me.",
+     "rw": "Ntiyampamagaye.",
+     "say": "hi DI-dant KOL mi",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d4-p10",
+     "en": "What happened?",
+     "rw": "Byagenze bite?",
+     "say": "wat HA-pand",
+     "ex": null,
+     "also": [
+      "What's wrong?"
+     ],
+     "check": true,
+     "rw_also": [
+      "Habaye iki?"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d4-d01",
+     "who": "Benia",
+     "en": "Good morning! Did you sleep well?",
+     "rw": "Mwaramutse! Waryamye neza?"
+    },
+    {
+     "id": "w07d4-d02",
+     "who": "Grace",
+     "en": "No, I didn't. My son was sick.",
+     "rw": "Oya. Umuhungu wanjye yari arwaye.",
+     "check": true
+    },
+    {
+     "id": "w07d4-d03",
+     "who": "Benia",
+     "en": "Oh no! What happened?",
+     "rw": "Ayi! Byagenze bite?",
+     "check": true
+    },
+    {
+     "id": "w07d4-d04",
+     "who": "Grace",
+     "en": "He had a fever. I went to the pharmacy at night.",
+     "rw": "Yari afite umuriro. Nagiye kuri farumasi nijoro.",
+     "check": true
+    },
+    {
+     "id": "w07d4-d05",
+     "who": "Benia",
+     "en": "Did you buy medicine?",
+     "rw": "Waguze imiti?"
+    },
+    {
+     "id": "w07d4-d06",
+     "who": "Grace",
+     "en": "Yes, I did. He's better now.",
+     "rw": "Yego. Ubu yorohewe.",
+     "check": true
+    },
+    {
+     "id": "w07d4-d07",
+     "who": "Benia",
+     "en": "Thank God!",
+     "rw": "Imana ishimwe!"
+    }
+   ]
+  },
+  {
+   "id": "w07d5",
+   "week": 7,
+   "day": 5,
+   "title": {
+    "en": "Telling a story",
+    "rw": "Kuvuga inkuru"
+   },
+   "sound": "clusters",
+   "pairs": [
+    {
+     "id": "w07d5-s01",
+     "a": "next",
+     "b": "neck"
+    },
+    {
+     "id": "w07d5-s02",
+     "a": "best",
+     "b": "bet"
+    },
+    {
+     "id": "w07d5-s03",
+     "a": "last",
+     "b": "lass"
+    },
+    {
+     "id": "w07d5-s04",
+     "a": "months",
+     "b": "month"
+    },
+    {
+     "id": "w07d5-s05",
+     "a": "texts",
+     "b": "text"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w07d5-p01",
+     "en": "A few minutes later, ...",
+     "rw": "Nyuma y'iminota mike, ...",
+     "say": "a FYUU MI-nits LEI-ter",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d5-p02",
+     "en": "Luckily, ...",
+     "rw": "Ku bw'amahirwe, ...",
+     "say": "LA-ki-li",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d5-p03",
+     "en": "Finally, ...",
+     "rw": "Amaherezo, ...",
+     "say": "FAI-na-li",
+     "ex": null,
+     "also": [
+      "In the end, ..."
+     ]
+    },
+    {
+     "id": "w07d5-p04",
+     "en": "Suddenly, ...",
+     "rw": "Ako kanya, ...",
+     "say": "SA-dan-li",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d5-p05",
+     "en": "One day, ...",
+     "rw": "Umunsi umwe, ...",
+     "say": "WAN DEI",
+     "ex": null
+    },
+    {
+     "id": "w07d5-p06",
+     "en": "A man came into my shop.",
+     "rw": "Umugabo yinjiye mu iduka ryanjye.",
+     "say": "a MAN keim IN-tu mai SHAP",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d5-p07",
+     "en": "He forgot his bag.",
+     "rw": "Yibagiwe igikapu cye.",
+     "say": "hi for-GAT hiz BAG",
+     "ex": null
+    },
+    {
+     "id": "w07d5-p08",
+     "en": "I ran after him.",
+     "rw": "Namwirukiye inyuma.",
+     "say": "ai RAN AF-ter him",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d5-p09",
+     "en": "He was very happy.",
+     "rw": "Yarishimye cyane.",
+     "say": "hi waz VE-ri HA-pi",
+     "ex": null
+    },
+    {
+     "id": "w07d5-p10",
+     "en": "That's my story.",
+     "rw": "Iyo ni inkuru yanjye.",
+     "say": "dhats mai STO-ri",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d5-d01",
+     "who": "Benia",
+     "en": "Let me tell you a story. One day, a man came into my shop.",
+     "rw": "Reka nkubwire inkuru. Umunsi umwe, umugabo yinjiye mu iduka ryanjye.",
+     "check": true
+    },
+    {
+     "id": "w07d5-d02",
+     "who": "Grace",
+     "en": "And then?",
+     "rw": "Hanyuma?"
+    },
+    {
+     "id": "w07d5-d03",
+     "who": "Benia",
+     "en": "He bought some bread, paid and left. A few minutes later, I saw his bag.",
+     "rw": "Yaguze umugati, arishyura aragenda. Nyuma y'iminota mike, nabonye igikapu cye.",
+     "check": true
+    },
+    {
+     "id": "w07d5-d04",
+     "who": "Grace",
+     "en": "Oh no!",
+     "rw": "Ayi!"
+    },
+    {
+     "id": "w07d5-d05",
+     "who": "Benia",
+     "en": "Yes, he forgot his bag! Suddenly, I saw him outside.",
+     "rw": "Yego, yari yibagiwe igikapu cye! Ako kanya, mubona hanze.",
+     "check": true
+    },
+    {
+     "id": "w07d5-d06",
+     "who": "Grace",
+     "en": "What did you do?",
+     "rw": "Wakoze iki?"
+    },
+    {
+     "id": "w07d5-d07",
+     "who": "Benia",
+     "en": "I ran after him. Luckily, he was at the bus stop. Finally, I gave him his bag. He was very happy. That's my story!",
+     "rw": "Namwirukiye inyuma. Ku bw'amahirwe, yari aho bisi zihagarara. Amaherezo, muha igikapu cye. Yarishimye cyane. Iyo ni inkuru yanjye!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w07d6",
+   "week": 7,
+   "day": 6,
+   "title": {
+    "en": "The weekend",
+    "rw": "Impera z'icyumweru"
+   },
+   "sound": "th",
+   "pairs": [
+    {
+     "id": "w07d6-s01",
+     "a": "thigh",
+     "b": "tie"
+    },
+    {
+     "id": "w07d6-s02",
+     "a": "theme",
+     "b": "team"
+    },
+    {
+     "id": "w07d6-s03",
+     "a": "thorn",
+     "b": "torn"
+    },
+    {
+     "id": "w07d6-s04",
+     "a": "bath",
+     "b": "bat"
+    },
+    {
+     "id": "w07d6-s05",
+     "a": "worth",
+     "b": "worse"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w07d6-p01",
+     "en": "What did you do at the weekend?",
+     "rw": "Wakoze iki mu mpera z'icyumweru?",
+     "say": "wat did yu DUU at dha WIIK-end",
+     "ex": null,
+     "also": [
+      "What did you do on the weekend?"
+     ]
+    },
+    {
+     "id": "w07d6-p02",
+     "en": "I went to church.",
+     "rw": "Nagiye gusenga.",
+     "say": "ai WENT tu CERC",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d6-p03",
+     "en": "I visited friends.",
+     "rw": "Nasuye inshuti.",
+     "say": "ai VI-zi-tid FRENDZ",
+     "ex": null
+    },
+    {
+     "id": "w07d6-p04",
+     "en": "We had a party.",
+     "rw": "Twagize ibirori.",
+     "say": "wi HAD a PAR-ti",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d6-p05",
+     "en": "I stayed at home.",
+     "rw": "Nagumye mu rugo.",
+     "say": "ai STEID at HOM",
+     "ex": null
+    },
+    {
+     "id": "w07d6-p06",
+     "en": "I rested.",
+     "rw": "Naruhutse.",
+     "say": "ai RES-tid",
+     "ex": null
+    },
+    {
+     "id": "w07d6-p07",
+     "en": "It was fun.",
+     "rw": "Byari byiza cyane.",
+     "say": "it waz FAN",
+     "ex": null,
+     "check": true,
+     "also": [
+      "It was great."
+     ]
+    },
+    {
+     "id": "w07d6-p08",
+     "en": "It was boring.",
+     "rw": "Byarambiranye.",
+     "say": "it waz BO-ring",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d6-p09",
+     "en": "How was your weekend?",
+     "rw": "Impera z'icyumweru zagenze zite?",
+     "say": "hau WAZ yor WIIK-end",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w07d6-p10",
+     "en": "Not bad.",
+     "rw": "Ntibyari bibi.",
+     "say": "nat BAD",
+     "ex": null,
+     "check": true,
+     "also": [
+      "Not too bad."
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w07d6-d01",
+     "who": "Grace",
+     "en": "Hi Benia! How was your weekend?",
+     "rw": "Muraho Benia! Impera z'icyumweru zagenze zite?",
+     "check": true
+    },
+    {
+     "id": "w07d6-d02",
+     "who": "Benia",
+     "en": "It was great. On Saturday I worked, and on Sunday I went to church.",
+     "rw": "Zagenze neza. Ku wa gatandatu nakoze, naho ku cyumweru njya gusenga.",
+     "check": true
+    },
+    {
+     "id": "w07d6-d03",
+     "who": "Grace",
+     "en": "What did you do after church?",
+     "rw": "Wakoze iki nyuma yo gusenga?",
+     "check": true
+    },
+    {
+     "id": "w07d6-d04",
+     "who": "Benia",
+     "en": "I visited friends. We had a party. It was fun!",
+     "rw": "Nasuye inshuti. Twagize ibirori. Byari byiza cyane!",
+     "check": true
+    },
+    {
+     "id": "w07d6-d05",
+     "who": "Grace",
+     "en": "Nice! I stayed at home and rested.",
+     "rw": "Ni byiza! Jyewe nagumye mu rugo ndaruhuka.",
+     "check": true
+    },
+    {
+     "id": "w07d6-d06",
+     "who": "Benia",
+     "en": "That's good too.",
+     "rw": "Na byo ni byiza.",
+     "check": true
+    }
+   ]
+  }
+ ]
+}

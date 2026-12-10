@@ -52,5 +52,29 @@
   "explain_rw": "HE (umugabo) na SHE (umugore) biratandukanye mu Cyongereza. Wumve neza itangiriro ry'ijambo: \"h\" cyangwa \"sh\".",
   "mouth_rw": "\"he\": umwuka gusa uvuye mu muhogo, hhh. \"she\": iminwa isohoke imbere, shhh, nk'ucecekesha umwana.",
   "repeat": [["he", "HI", ""], ["she", "SHI", ""], ["his", "HIZ", ""], ["her", "HER", ""], ["he works", "hi WERKS", ""], ["she works", "shi WERKS", ""]]
+ },
+ "s-end": {
+  "title": {"en": "-s endings (works, shops)", "rw": "Impera -s"},
+  "explain_rw": "Mu Cyongereza, -s ku mpera ni ingenzi cyane: ku bintu byinshi (two shops) no kuri he/she (she works). Ntiwongereho inyajwi: vuga \"werks\", ntuvuge \"werksi\".",
+  "mouth_rw": "-s ni ijwi rigufi \"sss\" cyangwa \"zzz\", nta nyajwi inyuma yaryo. Nyuma ya s, sh, ch na x, -es yumvikana nka \"iz\": closes (KLO-ziz), watches (WA-ciz).",
+  "repeat": [["works", "WERKS", "werksi"], ["shops", "SHAPS", "shopusi"], ["sells", "SELZ", "selisi"], ["bags", "BAGZ", "bagisi"], ["closes", "KLO-ziz", "klozesi"], ["watches", "WA-ciz", "wacesi"]]
+ },
+ "er": {
+  "title": {"en": "The ER sound (bird, work)", "rw": "Ijwi ER (bird, work)"},
+  "explain_rw": "Ikinyarwanda ntikigira ijwi ER ryo muri \"bird\" na \"work\". Benshi bavuga \"bedi\" cyangwa \"woki\", maze \"work\" (akazi) ikumvikana nka \"walk\" (kugenda n'amaguru).",
+  "mouth_rw": "Zinga ururimi gato usubiza inyuma, ntirukore ku menyo. Umunwa ufunguke gato, utaramburwa. Komeza ijwi \"errr\" akanya gato.",
+  "repeat": [["bird", "BERD", "bedi"], ["work", "WERK", "woki"], ["her", "HER", "ha"], ["first", "FERST", "fasti"], ["shirt", "SHERT", "shati"], ["Thursday", "THERZ-dei", "tazide"]]
+ },
+ "ed": {
+  "title": {"en": "-ed endings (worked, opened)", "rw": "Impera -ed"},
+  "explain_rw": "-ed yerekana ibyabaye. Akenshi ni ijwi rito gusa: t cyangwa d. Worked = \"werkt\" (umugemo umwe), si \"wer-ke-di\". Nyuma ya t cyangwa d gusa ni bwo yumvikana nka \"id\": wanted (WAN-tid).",
+  "mouth_rw": "Vuga inshinga isanzwe, hanyuma ukore ku ishinya n'isonga ry'ururimi ku ijwi t cyangwa d, uhite uceceka. Ntiwongereho inyajwi.",
+  "repeat": [["worked", "WERKT", "werkedi"], ["cooked", "KUKT", "kukedi"], ["opened", "O-pand", "opanedi"], ["called", "KOLD", "koledi"], ["wanted", "WAN-tid", "wantedi"], ["needed", "NII-did", "niidedi"]]
+ },
+ "schwa": {
+  "title": {"en": "Weak sounds (a, the, can)", "rw": "Amajwi yoroheje"},
+  "explain_rw": "Mu Cyongereza, amagambo mato nka a, the, to, of, can avugwa vuba kandi yoroheje, ijwi \"a\" rigufi. Amagambo y'ingenzi ni yo akomera. Ibi ni byo bituma Icyongereza kigira injyana yacyo.",
+  "mouth_rw": "Ku ijwi ryoroheje, umunwa uruhuke rwose, uvuge \"a\" ngufi cyane. Vuga \"I can GO\" (kan ngufi), ariko \"I CAN'T go\" (KANT ikomeye kandi ndende).",
+  "repeat": [["a cup of tea", "a KAP av TII", "a kapu ofu tii"], ["I can go", "ai kan GO", "ai KANI go"], ["I can't go", "ai KANT GO", "ai kani go"], ["to the market", "ta dha MAR-kit", "tu dhe maketi"], ["going to", "GO-ing ta", "going tu"], ["banana", "ba-NA-na", "BA-NA-NA"]]
  }
 }

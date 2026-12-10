@@ -1,8 +1,9 @@
 // Offline support: cache the app and lessons.
-const CACHE = 'icyongereza-v3';
+const CACHE = 'icyongereza-v4';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'icon.svg', 'manifest.webmanifest',
   'lessons/index.json', 'lessons/sounds.json',
-  'lessons/week-01.json', 'lessons/week-02.json', 'lessons/week-03.json', 'lessons/week-04.json'];
+  'lessons/week-01.json', 'lessons/week-02.json', 'lessons/week-03.json', 'lessons/week-04.json',
+  'lessons/week-05.json', 'lessons/week-06.json', 'lessons/week-07.json', 'lessons/week-08.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

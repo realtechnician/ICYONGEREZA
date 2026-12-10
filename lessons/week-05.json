@@ -1,0 +1,1084 @@
+{
+ "week": 5,
+ "title": {
+  "en": "Every day",
+  "rw": "Buri munsi"
+ },
+ "days": [
+  {
+   "id": "w05d1",
+   "week": 5,
+   "day": 1,
+   "title": {
+    "en": "He works, she works",
+    "rw": "Arakora"
+   },
+   "sound": "s-end",
+   "pairs": [
+    {
+     "id": "w05d1-s01",
+     "a": "work",
+     "b": "works"
+    },
+    {
+     "id": "w05d1-s02",
+     "a": "shop",
+     "b": "shops"
+    },
+    {
+     "id": "w05d1-s03",
+     "a": "open",
+     "b": "opens"
+    },
+    {
+     "id": "w05d1-s04",
+     "a": "sell",
+     "b": "sells"
+    },
+    {
+     "id": "w05d1-s05",
+     "a": "cook",
+     "b": "cooks"
+    }
+   ],
+   "grammar_rw": "Iyo tuvuga ku muntu umwe utari wowe cyangwa njye (he, she, it), inshinga ifata -s ku mpera: I work → she works. I sell → he sells. I go → she goes. I have → she has. Ntiwibagirwe iyo -s!",
+   "items": [
+    {
+     "id": "w05d1-p01",
+     "en": "She works in a bank.",
+     "rw": "Akora muri banki.",
+     "say": "shi WERKS in a BANK",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p02",
+     "en": "He drives a moto.",
+     "rw": "Atwara moto.",
+     "say": "hi DRAIVZ a MO-to",
+     "ex": {
+      "en": "My brother drives a moto.",
+      "rw": "Musaza wanjye atwara moto."
+     },
+     "check": true,
+     "also": [
+      "He rides a moto."
+     ]
+    },
+    {
+     "id": "w05d1-p03",
+     "en": "She sells clothes.",
+     "rw": "Acuruza imyenda.",
+     "say": "shi SELZ KLOZ",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p04",
+     "en": "He goes to school.",
+     "rw": "Ajya ku ishuri.",
+     "say": "hi GOZ tu SKUUL",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p05",
+     "en": "She has two children.",
+     "rw": "Afite abana babiri.",
+     "say": "shi HAZ tuu CIL-dren",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p06",
+     "en": "My husband works every day.",
+     "rw": "Umugabo wanjye akora buri munsi.",
+     "say": "mai HAZ-band WERKS EV-ri dei",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p07",
+     "en": "Grace lives near my shop.",
+     "rw": "Grace atuye hafi y'iduka ryanjye.",
+     "say": "Grace LIVZ nir mai SHAP",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p08",
+     "en": "He gets up at five.",
+     "rw": "Abyuka saa kumi n'imwe.",
+     "say": "hi gets AP at FAIV",
+     "ex": null,
+     "also": [
+      "He wakes up at five."
+     ]
+    },
+    {
+     "id": "w05d1-p09",
+     "en": "She watches TV.",
+     "rw": "Areba televiziyo.",
+     "say": "shi WA-ciz tii-VII",
+     "ex": null,
+     "check": true,
+     "also": [
+      "She watches television."
+     ]
+    },
+    {
+     "id": "w05d1-p10",
+     "en": "He doesn't work on Sunday.",
+     "rw": "Ntakora ku cyumweru.",
+     "say": "hi DA-zant werk an SAN-dei",
+     "ex": null
+    },
+    {
+     "id": "w05d1-p11",
+     "en": "What does she do?",
+     "rw": "Akora iki?",
+     "say": "wat daz shi DUU",
+     "ex": null,
+     "also": [
+      "What's her job?"
+     ],
+     "check": true,
+     "rw_also": [
+      "Akora akahe kazi?"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d1-d01",
+     "who": "Grace",
+     "en": "Benia, what does your husband do?",
+     "rw": "Benia, umugabo wawe akora iki?"
+    },
+    {
+     "id": "w05d1-d02",
+     "who": "Benia",
+     "en": "He drives a moto. He works every day.",
+     "rw": "Atwara moto. Akora buri munsi."
+    },
+    {
+     "id": "w05d1-d03",
+     "who": "Grace",
+     "en": "Every day? On Sunday too?",
+     "rw": "Buri munsi? No ku cyumweru?"
+    },
+    {
+     "id": "w05d1-d04",
+     "who": "Benia",
+     "en": "No, he doesn't work on Sunday. He goes to church.",
+     "rw": "Oya, ntakora ku cyumweru. Ajya mu rusengero.",
+     "check": true
+    },
+    {
+     "id": "w05d1-d05",
+     "who": "Grace",
+     "en": "And your sister?",
+     "rw": "Naho mushiki wawe?",
+     "check": true
+    },
+    {
+     "id": "w05d1-d06",
+     "who": "Benia",
+     "en": "She sells clothes at the market. She has two children.",
+     "rw": "Acuruza imyenda ku isoko. Afite abana babiri.",
+     "check": true
+    },
+    {
+     "id": "w05d1-d07",
+     "who": "Grace",
+     "en": "Your family works hard!",
+     "rw": "Umuryango wawe ukora cyane!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w05d2",
+   "week": 5,
+   "day": 2,
+   "title": {
+    "en": "Do you...? Does she...?",
+    "rw": "Ese ...?"
+   },
+   "sound": "s-end",
+   "pairs": [
+    {
+     "id": "w05d2-s01",
+     "a": "bag",
+     "b": "bags"
+    },
+    {
+     "id": "w05d2-s02",
+     "a": "book",
+     "b": "books"
+    },
+    {
+     "id": "w05d2-s03",
+     "a": "price",
+     "b": "prices"
+    },
+    {
+     "id": "w05d2-s04",
+     "a": "close",
+     "b": "closes"
+    },
+    {
+     "id": "w05d2-s05",
+     "a": "eat",
+     "b": "eats"
+    }
+   ],
+   "grammar_rw": "Kubaza ikibazo: DO + I, you, we, they: Do you sell rice? DOES + he, she, it: Does she sell rice? Nyuma ya DOES, inshinga ntifata -s: Does she work? (si \"Does she works?\"). Igisubizo kigufi: Yes, I do. / No, she doesn't.",
+   "items": [
+    {
+     "id": "w05d2-p01",
+     "en": "Do you sell sugar?",
+     "rw": "Mucuruza isukari?",
+     "say": "du yu SEL SHU-ger",
+     "ex": null,
+     "also": [
+      "Do you have sugar?"
+     ],
+     "check": true,
+     "rw_also": [
+      "Ufite isukari?"
+     ]
+    },
+    {
+     "id": "w05d2-p02",
+     "en": "Yes, we do.",
+     "rw": "Yego, turayicuruza.",
+     "say": "yes, wi DUU",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d2-p03",
+     "en": "No, we don't.",
+     "rw": "Oya, ntayo ducuruza.",
+     "say": "no, wi DONT",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d2-p04",
+     "en": "Does she speak English?",
+     "rw": "Avuga Icyongereza?",
+     "say": "daz shi SPIIK ING-glish",
+     "ex": null
+    },
+    {
+     "id": "w05d2-p05",
+     "en": "Yes, she does.",
+     "rw": "Yego, aracyivuga.",
+     "say": "yes, shi DAZ",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d2-p06",
+     "en": "No, she doesn't.",
+     "rw": "Oya, ntacyivuga.",
+     "say": "no, shi DA-zant",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d2-p07",
+     "en": "Does the bus stop here?",
+     "rw": "Bisi ihagarara hano?",
+     "say": "daz dha BAS stap HIR",
+     "ex": null
+    },
+    {
+     "id": "w05d2-p08",
+     "en": "Where do you buy your rice?",
+     "rw": "Umuceri wawe uwugura he?",
+     "say": "wer du yu BAI yor RAIS",
+     "ex": null,
+     "also": [
+      "Where do you get your rice?"
+     ]
+    },
+    {
+     "id": "w05d2-p09",
+     "en": "When does the shop open?",
+     "rw": "Iduka rifungura ryari?",
+     "say": "wen daz dha SHAP O-pan",
+     "ex": null,
+     "also": [
+      "What time does the shop open?"
+     ]
+    },
+    {
+     "id": "w05d2-p10",
+     "en": "How do you go to work?",
+     "rw": "Ujya ku kazi gute?",
+     "say": "hau du yu go tu WERK",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d2-d01",
+     "who": "Customer",
+     "en": "Excuse me, do you sell sugar?",
+     "rw": "Imbabazi, mucuruza isukari?",
+     "check": true
+    },
+    {
+     "id": "w05d2-d02",
+     "who": "Benia",
+     "en": "Yes, we do. How much do you want?",
+     "rw": "Yego, turayicuruza. Urashaka ingahe?",
+     "check": true
+    },
+    {
+     "id": "w05d2-d03",
+     "who": "Customer",
+     "en": "Two kilos, please. Does your shop open on Sunday?",
+     "rw": "Ibiro bibiri. Iduka ryawe rifungura ku cyumweru?",
+     "check": true
+    },
+    {
+     "id": "w05d2-d04",
+     "who": "Benia",
+     "en": "No, it doesn't. We open Monday to Saturday.",
+     "rw": "Oya. Dufungura kuva ku wa mbere kugeza ku wa gatandatu.",
+     "check": true
+    },
+    {
+     "id": "w05d2-d05",
+     "who": "Customer",
+     "en": "When does the shop open?",
+     "rw": "Iduka rifungura ryari?"
+    },
+    {
+     "id": "w05d2-d06",
+     "who": "Benia",
+     "en": "It opens at eight in the morning.",
+     "rw": "Rifungura saa mbiri za mu gitondo."
+    },
+    {
+     "id": "w05d2-d07",
+     "who": "Customer",
+     "en": "Thank you!",
+     "rw": "Murakoze!"
+    }
+   ]
+  },
+  {
+   "id": "w05d3",
+   "week": 5,
+   "day": 3,
+   "title": {
+    "en": "At home: cooking",
+    "rw": "Mu rugo: guteka"
+   },
+   "sound": "er",
+   "pairs": [
+    {
+     "id": "w05d3-s01",
+     "a": "bird",
+     "b": "bed"
+    },
+    {
+     "id": "w05d3-s02",
+     "a": "work",
+     "b": "walk"
+    },
+    {
+     "id": "w05d3-s03",
+     "a": "shirt",
+     "b": "short"
+    },
+    {
+     "id": "w05d3-s04",
+     "a": "hurt",
+     "b": "heart"
+    },
+    {
+     "id": "w05d3-s05",
+     "a": "turn",
+     "b": "torn"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w05d3-p01",
+     "en": "I'm cooking dinner.",
+     "rw": "Ndimo guteka ifunguro rya nimugoroba.",
+     "say": "aim KU-king DI-ner",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d3-p02",
+     "en": "What are you cooking?",
+     "rw": "Urimo guteka iki?",
+     "say": "wat ar yu KU-king",
+     "ex": null
+    },
+    {
+     "id": "w05d3-p03",
+     "en": "I'm making tea.",
+     "rw": "Ndimo gukora icyayi.",
+     "say": "aim MEI-king TII",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "Ndimo gutegura icyayi."
+     ]
+    },
+    {
+     "id": "w05d3-p04",
+     "en": "The food is ready.",
+     "rw": "Ibiryo biteguye.",
+     "say": "dha FUUD iz RE-di",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d3-p05",
+     "en": "It's hot.",
+     "rw": "Birashyushye.",
+     "say": "its HAT",
+     "ex": null
+    },
+    {
+     "id": "w05d3-p06",
+     "en": "Come and eat!",
+     "rw": "Ngwino turye!",
+     "say": "kam and IIT",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d3-p07",
+     "en": "a plate / a cup",
+     "rw": "isahani / igikombe",
+     "say": "a PLEIT / a KAP",
+     "ex": null
+    },
+    {
+     "id": "w05d3-p08",
+     "en": "a spoon / a knife",
+     "rw": "ikiyiko / icyuma",
+     "say": "a SPUUN / a NAIF",
+     "ex": null
+    },
+    {
+     "id": "w05d3-p09",
+     "en": "It's delicious!",
+     "rw": "Biraryoshye!",
+     "say": "its di-LI-shas",
+     "ex": null,
+     "also": [
+      "It's very good!",
+      "It's tasty!"
+     ]
+    },
+    {
+     "id": "w05d3-p10",
+     "en": "I'm full.",
+     "rw": "Nahaze.",
+     "say": "aim FUL",
+     "ex": null
+    },
+    {
+     "id": "w05d3-p11",
+     "en": "Wash your hands.",
+     "rw": "Karaba intoki.",
+     "say": "WASH yor HANDZ",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d3-d01",
+     "who": "Benia",
+     "en": "Children, come and eat!",
+     "rw": "Bana, nimuze turye!",
+     "check": true
+    },
+    {
+     "id": "w05d3-d02",
+     "who": "Child",
+     "en": "What are you cooking, Mama?",
+     "rw": "Urimo guteka iki, Mama?"
+    },
+    {
+     "id": "w05d3-d03",
+     "who": "Benia",
+     "en": "Rice and beans. Wash your hands.",
+     "rw": "Umuceri n'ibishyimbo. Karaba intoki.",
+     "check": true
+    },
+    {
+     "id": "w05d3-d04",
+     "who": "Child",
+     "en": "Mmm, it's delicious!",
+     "rw": "Mmm, biraryoshye!"
+    },
+    {
+     "id": "w05d3-d05",
+     "who": "Benia",
+     "en": "Do you want more?",
+     "rw": "Urashaka ibindi?",
+     "check": true
+    },
+    {
+     "id": "w05d3-d06",
+     "who": "Child",
+     "en": "No, thank you. I'm full.",
+     "rw": "Oya, murakoze. Nahaze."
+    },
+    {
+     "id": "w05d3-d07",
+     "who": "Benia",
+     "en": "OK. Can you help me, please? Bring the plates.",
+     "rw": "Sawa. Wamfasha? Zana amasahani.",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w05d4",
+   "week": 5,
+   "day": 4,
+   "title": {
+    "en": "Weather",
+    "rw": "Ikirere"
+   },
+   "sound": "er",
+   "pairs": [
+    {
+     "id": "w05d4-s01",
+     "a": "first",
+     "b": "fast"
+    },
+    {
+     "id": "w05d4-s02",
+     "a": "word",
+     "b": "ward"
+    },
+    {
+     "id": "w05d4-s03",
+     "a": "her",
+     "b": "hair"
+    },
+    {
+     "id": "w05d4-s04",
+     "a": "burn",
+     "b": "born"
+    },
+    {
+     "id": "w05d4-s05",
+     "a": "fur",
+     "b": "far"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w05d4-p01",
+     "en": "What's the weather like?",
+     "rw": "Ikirere kimeze gite?",
+     "say": "wats dha WE-dher laik",
+     "ex": null,
+     "also": [
+      "How's the weather?"
+     ]
+    },
+    {
+     "id": "w05d4-p02",
+     "en": "It's sunny.",
+     "rw": "Hari izuba.",
+     "say": "its SA-ni",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p03",
+     "en": "It's raining.",
+     "rw": "Imvura iragwa.",
+     "say": "its REI-ning",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p04",
+     "en": "It's hot today.",
+     "rw": "Uyu munsi harashyushye.",
+     "say": "its HAT tu-DEI",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p05",
+     "en": "It's cold.",
+     "rw": "Harakonje.",
+     "say": "its KOLD",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p06",
+     "en": "the rainy season",
+     "rw": "igihe cy'imvura",
+     "say": "dha REI-ni SII-zan",
+     "ex": {
+      "en": "The rainy season starts in September.",
+      "rw": "Igihe cy'imvura gitangira muri Nzeri."
+     }
+    },
+    {
+     "id": "w05d4-p07",
+     "en": "the dry season",
+     "rw": "impeshyi",
+     "say": "dha DRAI SII-zan",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "igihe cy'izuba"
+     ]
+    },
+    {
+     "id": "w05d4-p08",
+     "en": "Take an umbrella.",
+     "rw": "Fata umutaka.",
+     "say": "teik an am-BRE-la",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p09",
+     "en": "I'm wet.",
+     "rw": "Natose.",
+     "say": "aim WET",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d4-p10",
+     "en": "It's windy.",
+     "rw": "Hari umuyaga.",
+     "say": "its WIN-di",
+     "ex": null
+    },
+    {
+     "id": "w05d4-p11",
+     "en": "The rain will stop soon.",
+     "rw": "Imvura irahita vuba.",
+     "say": "dha REIN wil STAP SUUN",
+     "ex": null,
+     "check": true
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d4-d01",
+     "who": "Grace",
+     "en": "Good morning, Benia! What's the weather like?",
+     "rw": "Mwaramutse Benia! Ikirere kimeze gite?"
+    },
+    {
+     "id": "w05d4-d02",
+     "who": "Benia",
+     "en": "It's raining. Take an umbrella.",
+     "rw": "Imvura iragwa. Fata umutaka."
+    },
+    {
+     "id": "w05d4-d03",
+     "who": "Grace",
+     "en": "Oh no, I'm wet!",
+     "rw": "Ayi, natose!",
+     "check": true
+    },
+    {
+     "id": "w05d4-d04",
+     "who": "Benia",
+     "en": "Come in, come in. The rain will stop soon.",
+     "rw": "Injira, injira. Imvura irahita vuba.",
+     "check": true
+    },
+    {
+     "id": "w05d4-d05",
+     "who": "Grace",
+     "en": "Is it the rainy season?",
+     "rw": "Ni igihe cy'imvura?"
+    },
+    {
+     "id": "w05d4-d06",
+     "who": "Benia",
+     "en": "Yes. It rains every afternoon now.",
+     "rw": "Yego. Ubu imvura igwa buri gicamunsi.",
+     "check": true
+    },
+    {
+     "id": "w05d4-d07",
+     "who": "Grace",
+     "en": "I hope it's sunny tomorrow!",
+     "rw": "Nizere ko ejo hazaba hari izuba!",
+     "check": true
+    }
+   ]
+  },
+  {
+   "id": "w05d5",
+   "week": 5,
+   "day": 5,
+   "title": {
+    "en": "At the pharmacy",
+    "rw": "Muri farumasi"
+   },
+   "sound": "th",
+   "pairs": [
+    {
+     "id": "w05d5-s01",
+     "a": "three",
+     "b": "tree"
+    },
+    {
+     "id": "w05d5-s02",
+     "a": "thought",
+     "b": "taught"
+    },
+    {
+     "id": "w05d5-s03",
+     "a": "both",
+     "b": "boat"
+    },
+    {
+     "id": "w05d5-s04",
+     "a": "path",
+     "b": "pat"
+    },
+    {
+     "id": "w05d5-s05",
+     "a": "tenth",
+     "b": "tent"
+    }
+   ],
+   "grammar_rw": null,
+   "items": [
+    {
+     "id": "w05d5-p01",
+     "en": "Where is the pharmacy?",
+     "rw": "Farumasi iri he?",
+     "say": "wer iz dha FAR-ma-si",
+     "ex": null
+    },
+    {
+     "id": "w05d5-p02",
+     "en": "My stomach hurts.",
+     "rw": "Ndababara mu nda.",
+     "say": "mai STA-mak HERTS",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d5-p03",
+     "en": "I have a cough.",
+     "rw": "Ndakorora.",
+     "say": "ai hav a KOF",
+     "ex": null
+    },
+    {
+     "id": "w05d5-p04",
+     "en": "I have a fever.",
+     "rw": "Mfite umuriro.",
+     "say": "ai hav a FII-ver",
+     "ex": null,
+     "also": [
+      "I have a temperature."
+     ]
+    },
+    {
+     "id": "w05d5-p05",
+     "en": "I need some medicine.",
+     "rw": "Nkeneye imiti.",
+     "say": "ai niid sam ME-di-sin",
+     "ex": null
+    },
+    {
+     "id": "w05d5-p06",
+     "en": "Take two tablets.",
+     "rw": "Fata ibinini bibiri.",
+     "say": "teik tuu TA-blits",
+     "ex": null,
+     "also": [
+      "Take two pills."
+     ]
+    },
+    {
+     "id": "w05d5-p07",
+     "en": "three times a day",
+     "rw": "inshuro eshatu ku munsi",
+     "say": "THRII TAIMZ a DEI",
+     "ex": null
+    },
+    {
+     "id": "w05d5-p08",
+     "en": "after food",
+     "rw": "nyuma yo kurya",
+     "say": "AF-ter FUUD",
+     "ex": null,
+     "also": [
+      "after eating"
+     ]
+    },
+    {
+     "id": "w05d5-p09",
+     "en": "You should see a doctor.",
+     "rw": "Ukwiye kujya kwa muganga.",
+     "say": "yu shud SII a DAK-ter",
+     "ex": null,
+     "also": [
+      "You should go to the doctor."
+     ]
+    },
+    {
+     "id": "w05d5-p10",
+     "en": "For how long?",
+     "rw": "Kugeza ryari?",
+     "say": "for hau LONG",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "Igihe kingana iki?"
+     ]
+    },
+    {
+     "id": "w05d5-p11",
+     "en": "for three days",
+     "rw": "mu minsi itatu",
+     "say": "for THRII DEIZ",
+     "ex": null
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d5-d01",
+     "who": "Benia",
+     "en": "Good afternoon. I need some medicine.",
+     "rw": "Mwiriwe. Nkeneye imiti."
+    },
+    {
+     "id": "w05d5-d02",
+     "who": "Pharmacist",
+     "en": "What's wrong?",
+     "rw": "Ufite ikihe kibazo?"
+    },
+    {
+     "id": "w05d5-d03",
+     "who": "Benia",
+     "en": "I have a cough and a fever.",
+     "rw": "Ndakorora kandi mfite umuriro."
+    },
+    {
+     "id": "w05d5-d04",
+     "who": "Pharmacist",
+     "en": "Take two tablets three times a day, after food.",
+     "rw": "Fata ibinini bibiri inshuro eshatu ku munsi, nyuma yo kurya."
+    },
+    {
+     "id": "w05d5-d05",
+     "who": "Benia",
+     "en": "For how long?",
+     "rw": "Kugeza ryari?",
+     "check": true
+    },
+    {
+     "id": "w05d5-d06",
+     "who": "Pharmacist",
+     "en": "For three days. If you don't feel better, you should see a doctor.",
+     "rw": "Mu minsi itatu. Niba utorohewe, ukwiye kujya kwa muganga.",
+     "check": true
+    },
+    {
+     "id": "w05d5-d07",
+     "who": "Benia",
+     "en": "Thank you very much.",
+     "rw": "Murakoze cyane."
+    }
+   ]
+  },
+  {
+   "id": "w05d6",
+   "week": 5,
+   "day": 6,
+   "title": {
+    "en": "Making plans",
+    "rw": "Gupanga gahunda"
+   },
+   "sound": "schwa",
+   "pairs": [
+    {
+     "id": "w05d6-s01",
+     "a": "can",
+     "b": "can't"
+    },
+    {
+     "id": "w05d6-s02",
+     "a": "I can go",
+     "b": "I can't go"
+    },
+    {
+     "id": "w05d6-s03",
+     "a": "she can",
+     "b": "she can't"
+    },
+    {
+     "id": "w05d6-s04",
+     "a": "we can",
+     "b": "we can't"
+    },
+    {
+     "id": "w05d6-s05",
+     "a": "you can",
+     "b": "you can't"
+    }
+   ],
+   "grammar_rw": "Mu Cyongereza tuvuga vuba, amagambo mato aroroha: \"can\" ivugwa \"kan\" ngufi (I can GO), ariko \"can't\" ivugwa yuzuye kandi ikomeye (I CAN'T go). Umva neza: ni byo bitandukanya \"ndashobora\" na \"sinshobora\".",
+   "items": [
+    {
+     "id": "w05d6-p01",
+     "en": "Are you free on Saturday?",
+     "rw": "Ufite umwanya ku wa gatandatu?",
+     "say": "ar yu FRII an SA-ter-dei",
+     "ex": null
+    },
+    {
+     "id": "w05d6-p02",
+     "en": "Let's meet at the market.",
+     "rw": "Duhurire ku isoko.",
+     "say": "lets MIIT at dha MAR-kit",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d6-p03",
+     "en": "At three o'clock.",
+     "rw": "Saa cyenda.",
+     "say": "at THRII a-KLAK",
+     "ex": null,
+     "also": [
+      "At three."
+     ]
+    },
+    {
+     "id": "w05d6-p04",
+     "en": "That's fine.",
+     "rw": "Ni sawa.",
+     "say": "dhats FAIN",
+     "ex": null,
+     "also": [
+      "That's OK."
+     ]
+    },
+    {
+     "id": "w05d6-p05",
+     "en": "Sorry, I'm busy.",
+     "rw": "Mbabarira, mfite akazi.",
+     "say": "SA-ri, aim BI-zi",
+     "ex": null,
+     "check": true,
+     "rw_also": [
+      "Mbabarira, mpuze."
+     ]
+    },
+    {
+     "id": "w05d6-p06",
+     "en": "Maybe next week.",
+     "rw": "Wenda icyumweru gitaha.",
+     "say": "MEI-bi nekst WIIK",
+     "ex": null,
+     "check": true
+    },
+    {
+     "id": "w05d6-p07",
+     "en": "See you on Saturday!",
+     "rw": "Tuzabonana ku wa gatandatu!",
+     "say": "SII yu an SA-ter-dei",
+     "ex": null
+    },
+    {
+     "id": "w05d6-p08",
+     "en": "I'll be there.",
+     "rw": "Nzaba mpari.",
+     "say": "ail bi DHER",
+     "ex": null
+    },
+    {
+     "id": "w05d6-p09",
+     "en": "Don't be late!",
+     "rw": "Ntutinde!",
+     "say": "dont bi LEIT",
+     "ex": null
+    },
+    {
+     "id": "w05d6-p10",
+     "en": "What about Sunday?",
+     "rw": "Naho ku cyumweru se?",
+     "say": "wat a-BAUT SAN-dei",
+     "ex": null,
+     "check": true,
+     "also": [
+      "How about Sunday?"
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "w05d6-d01",
+     "who": "Grace",
+     "en": "Benia, are you free on Saturday?",
+     "rw": "Benia, ufite umwanya ku wa gatandatu?"
+    },
+    {
+     "id": "w05d6-d02",
+     "who": "Benia",
+     "en": "Sorry, I'm busy. I work on Saturday.",
+     "rw": "Mbabarira, mfite akazi. Nkora ku wa gatandatu.",
+     "check": true
+    },
+    {
+     "id": "w05d6-d03",
+     "who": "Grace",
+     "en": "What about Sunday?",
+     "rw": "Naho ku cyumweru se?",
+     "check": true
+    },
+    {
+     "id": "w05d6-d04",
+     "who": "Benia",
+     "en": "Sunday is good. Let's meet at the market.",
+     "rw": "Ku cyumweru ni byiza. Duhurire ku isoko.",
+     "check": true
+    },
+    {
+     "id": "w05d6-d05",
+     "who": "Grace",
+     "en": "What time?",
+     "rw": "Saa ngahe?"
+    },
+    {
+     "id": "w05d6-d06",
+     "who": "Benia",
+     "en": "At three o'clock.",
+     "rw": "Saa cyenda."
+    },
+    {
+     "id": "w05d6-d07",
+     "who": "Grace",
+     "en": "That's fine. I'll be there. See you on Sunday!",
+     "rw": "Ni sawa. Nzaba mpari. Tuzabonana ku cyumweru!"
+    },
+    {
+     "id": "w05d6-d08",
+     "who": "Benia",
+     "en": "Don't be late!",
+     "rw": "Ntutinde!"
+    }
+   ]
+  }
+ ]
+}

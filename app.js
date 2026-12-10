@@ -872,7 +872,7 @@ function home() {
         : nextB && h('button', { class: 'btn', id: 'go', onclick: () => startBlock(day, resumeK || nextB.k) },
           '▶ ' + (resumeK ? 'Komereza aho wari ugeze' : nDone ? 'Komeza' : 'Tangira') + ': ' + BLOCKS.find(b => b.k === (resumeK || nextB.k)).rw),
       S.done[day.id] && (nxt ? h('button', { class: 'btn', id: 'nextday', onclick: () => { S.cur = nxt.id; save(); go('home'); } }, 'Umunsi ukurikira →')
-        : h('p', {}, '🎓 Urangije ukwezi kwa mbere! Amasomo akurikira araza vuba.', h('br'), h('small', {}, 'You finished month one!'))))];
+        : h('p', {}, '🎓 Urangije amasomo yose ari hano! Andi masomo araza vuba. Komeza gusubiramo mu Myitozo.', h('br'), h('small', {}, 'You finished all the lessons here. Keep practising until the next ones arrive.'))))];
   if (!day.test) for (const b of BLOCKS) {
     const part = resumeK === b.k && !bl[b.k];
     kids.push(h('button', { class: 'blk' + (bl[b.k] ? ' done' : '') + (part ? ' part' : ''), 'data-k': b.k, onclick: () => startBlock(day, b.k) },
