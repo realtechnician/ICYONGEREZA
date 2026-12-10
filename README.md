@@ -17,6 +17,20 @@ Each day has six blocks, about 90 minutes in total:
 
 Day 7 of each week is a test. She needs 80% to open the next week. Week 4 ends with the gate: a one-minute self-introduction.
 
+## Features
+
+- **More than one right answer.** "I am fine thanks", "I'm fine, thank you" and "Fine, thank you." are all accepted. The app ignores capitals and punctuation, and treats contractions (I'm = I am), numbers (500 = five hundred) and US/UK spelling (color = colour) as the same. A one-letter slip in a long word counts as a typo, but "he" for "she" is a mistake. Multiple-choice questions never offer a "wrong" option that is actually also right.
+- **Back button.** ← at the bottom (or the phone's back gesture) goes to the previous exercise.
+- **Resume.** ✕ closes a block and saves her place; the home screen shows "Komereza aho wari ugeze".
+- **Mistakes come back.** A wrong answer is asked again at the end of the block, and goes into **Imyitozo → Amakosa yanjye** until she gets it right.
+- **Varied exercises.** Match the pairs, listen and choose, put the words in order (or type), type what you hear, translate, flashcards she grades herself (Forgot / Hard / Easy), shadowing, role-play and free writing.
+- **Tap any word** to hear it on its own. Cards show other meanings in Kinyarwanda and other ways to say it in English.
+- **Can't listen / can't speak now** links pause audio or microphone exercises for an hour (for the bus).
+- **Practice tab:** mistakes, match game, hands-free "listen and repeat", her phrase list with search, and sound practice.
+- **Streak and freezes:** passing a weekly test earns a ❄️ freeze that covers one missed day.
+- **Settings:** voice, speed, autoplay, sound effects, text size, light/dark theme.
+- **First-run check** of the speaker and microphone.
+
 ## Files
 
 | File | What it does |
@@ -44,16 +58,17 @@ Then open http://localhost:8000 in Chrome.
 
 ## Check the Kinyarwanda first
 
-The Kinyarwanda was written by an AI and will contain mistakes. In the app, open **Aho ugeze → Kugenzura Ikinyarwanda (Chris)** to see every line flagged as uncertain. Fix lines in `lessons/week-NN.json` and delete `"check": true` from each one you have verified. Please also read the unflagged lines, the `grammar_rw` notes and `lessons/sounds.json`.
+The Kinyarwanda was written by an AI and will contain mistakes. In the app, open **Aho ugeze → Kugenzura Ikinyarwanda (Chris)** to see every line flagged as uncertain, plus every extra Kinyarwanda meaning (`rw_also`). Fix lines in `lessons/week-NN.json` and delete `"check": true` from each one you have verified. Please also read the unflagged lines, the `grammar_rw` notes and `lessons/sounds.json`.
 
 ## Add a new week
 
 1. Copy `lessons/week-04.json` to `lessons/week-05.json` and replace the content. Keep the same shape:
    - each day has `id` (`w05d1`), `week`, `day`, `title`, `sound` (a key from `sounds.json`), `pairs`, `items`, `dialogue`, and optionally `grammar_rw`;
    - each item has a unique `id` (`w05d1-p01`), `en`, `rw`, `say`, and optionally `ex` with `en` and `rw`;
+   - optionally `also`: other English answers to accept (for example `["Hi."]` for "Hello."), and `rw_also`: other Kinyarwanda meanings (for example `["Bite?"]`). Add these whenever a phrase can be said more than one way;
    - she plays the speaker called `Benia` in the role-play.
 2. Add the week number to `lessons/index.json`.
-3. Add the new file name to the list in `sw.js` and change `icyongereza-v1` there to `icyongereza-v2`, so phones pick up the update.
+3. Add the new file name to the list in `sw.js` and raise the version number in `icyongereza-v3`, so phones pick up the update.
 
 ## Good to know
 

@@ -48,28 +48,57 @@
      "en": "Hello.",
      "rw": "Muraho.",
      "say": "ha-LO",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Hi."
+     ],
+     "rw_also": [
+      "Bite?"
+     ]
     },
     {
      "id": "w01d1-p02",
      "en": "Good morning.",
      "rw": "Mwaramutse.",
      "say": "gud MOR-ning",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Morning."
+     ],
+     "rw_also": [
+      "Waramutse."
+     ]
     },
     {
      "id": "w01d1-p03",
      "en": "How are you?",
      "rw": "Amakuru?",
      "say": "hau ar YU",
-     "ex": null
+     "ex": null,
+     "also": [
+      "How are you doing?"
+     ],
+     "rw_also": [
+      "Bite?",
+      "Umeze ute?",
+      "Amakuru yawe?"
+     ]
     },
     {
      "id": "w01d1-p04",
      "en": "I'm fine, thank you.",
      "rw": "Ni meza, murakoze.",
      "say": "aim FAIN, THANK yu",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm fine, thanks.",
+      "I'm good, thank you.",
+      "Fine, thank you.",
+      "I'm well, thank you."
+     ],
+     "rw_also": [
+      "Ni byiza, urakoze."
+     ]
     },
     {
      "id": "w01d1-p05",
@@ -77,35 +106,67 @@
      "rw": "Nawe se?",
      "say": "and YU",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "How about you?",
+      "What about you?"
+     ],
+     "rw_also": [
+      "Wowe se?"
+     ]
     },
     {
      "id": "w01d1-p06",
      "en": "My name is Benia.",
      "rw": "Nitwa Benia.",
      "say": "mai NEIM iz Benia",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm Benia."
+     ],
+     "rw_also": [
+      "Izina ryanjye ni Benia."
+     ]
     },
     {
      "id": "w01d1-p07",
      "en": "What's your name?",
      "rw": "Witwa nde?",
      "say": "wats yor NEIM",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Izina ryawe ni irihe?"
+     ]
     },
     {
      "id": "w01d1-p08",
      "en": "Nice to meet you.",
      "rw": "Nishimiye kukumenya.",
      "say": "nais tu MIIT yu",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Pleased to meet you.",
+      "Nice meeting you."
+     ],
+     "rw_also": [
+      "Nishimiye kukubona."
+     ]
     },
     {
      "id": "w01d1-p09",
      "en": "Goodbye.",
      "rw": "Murabeho.",
      "say": "gud-BAI",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Bye.",
+      "Bye-bye."
+     ],
+     "rw_also": [
+      "Urabeho.",
+      "Mwirirwe.",
+      "Muramuke."
+     ]
     },
     {
      "id": "w01d1-p10",
@@ -204,28 +265,46 @@
      "en": "I'm from Rwanda.",
      "rw": "Nkomoka mu Rwanda.",
      "say": "aim fram ru-AN-da",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I come from Rwanda."
+     ],
+     "rw_also": [
+      "Ndi Umunyarwandakazi."
+     ]
     },
     {
      "id": "w01d2-p02",
      "en": "I live in Kigali.",
      "rw": "Ntuye i Kigali.",
      "say": "ai LIV in Kigali",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Mba i Kigali."
+     ]
     },
     {
      "id": "w01d2-p03",
      "en": "Where are you from?",
      "rw": "Ukomoka he?",
      "say": "wer ar yu FRAM",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Where do you come from?"
+     ],
+     "rw_also": [
+      "Uri uwo he?"
+     ]
     },
     {
      "id": "w01d2-p04",
      "en": "Where do you live?",
      "rw": "Utuye he?",
      "say": "wer du yu LIV",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Uba he?"
+     ]
     },
     {
      "id": "w01d2-p05",
@@ -249,7 +328,14 @@
      "ex": {
       "en": "I speak a little English.",
       "rw": "Mvuga Icyongereza gake."
-     }
+     },
+     "also": [
+      "a bit"
+     ],
+     "rw_also": [
+      "bike",
+      "buke"
+     ]
     },
     {
      "id": "w01d2-p08",
@@ -259,7 +345,14 @@
      "ex": {
       "en": "My house is in Kigali.",
       "rw": "Inzu yanjye iri i Kigali."
-     }
+     },
+     "also": [
+      "my home"
+     ],
+     "rw_also": [
+      "iwanjye",
+      "urugo rwanjye"
+     ]
     },
     {
      "id": "w01d2-p09",
@@ -269,14 +362,24 @@
      "ex": {
       "en": "I live near the market.",
       "rw": "Ntuye hafi y'isoko."
-     }
+     },
+     "also": [
+      "close to the market",
+      "next to the market"
+     ],
+     "rw_also": [
+      "iruhande rw'isoko"
+     ]
     },
     {
      "id": "w01d2-p10",
      "en": "Welcome!",
      "rw": "Murakaza neza!",
      "say": "WEL-kam",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Ikaze!"
+     ]
     }
    ],
    "dialogue": [
@@ -385,7 +488,15 @@
      "ex": {
       "en": "My mother lives in Kigali.",
       "rw": "Mama atuye i Kigali."
-     }
+     },
+     "also": [
+      "my mum",
+      "my mom"
+     ],
+     "rw_also": [
+      "mama wanjye",
+      "umubyeyi wanjye"
+     ]
     },
     {
      "id": "w01d3-p04",
@@ -395,7 +506,14 @@
      "ex": {
       "en": "My father is at home.",
       "rw": "Papa ari mu rugo."
-     }
+     },
+     "also": [
+      "my dad"
+     ],
+     "rw_also": [
+      "papa wanjye",
+      "data"
+     ]
     },
     {
      "id": "w01d3-p05",
@@ -444,7 +562,10 @@
      "en": "Do you have children?",
      "rw": "Ufite abana?",
      "say": "du yu hav CIL-dren",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Have you got children?"
+     ]
     },
     {
      "id": "w01d3-p10",
@@ -461,7 +582,10 @@
      "en": "Who is this?",
      "rw": "Uyu ni nde?",
      "say": "huu iz DHIS",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Uyu ni inde?"
+     ]
     }
    ],
    "dialogue": [
@@ -580,7 +704,10 @@
      "en": "zero",
      "rw": "zeru",
      "say": "ZII-ro",
-     "ex": null
+     "ex": null,
+     "also": [
+      "oh"
+     ]
     },
     {
      "id": "w01d4-p06",
@@ -614,7 +741,14 @@
      "ex": {
       "en": "Call me tomorrow.",
       "rw": "Mpamagara ejo."
-     }
+     },
+     "also": [
+      "Phone me.",
+      "Ring me."
+     ],
+     "rw_also": [
+      "Umpamagare."
+     ]
     },
     {
      "id": "w01d4-p10",
@@ -622,7 +756,15 @@
      "rw": "Wasubiramo?",
      "say": "kan yu ri-PIIT, pliiz",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Can you repeat that, please?",
+      "Could you repeat, please?",
+      "Please repeat."
+     ],
+     "rw_also": [
+      "Ongera ubivuge."
+     ]
     }
    ],
    "dialogue": [
@@ -708,7 +850,14 @@
      "en": "How much is this?",
      "rw": "Iki ni angahe?",
      "say": "hau MAC iz dhis",
-     "ex": null
+     "ex": null,
+     "also": [
+      "How much does this cost?",
+      "What is the price?"
+     ],
+     "rw_also": [
+      "Iki kigura angahe?"
+     ]
     },
     {
      "id": "w01d5-p02",
@@ -722,7 +871,15 @@
      "en": "I want this.",
      "rw": "Ndashaka iki.",
      "say": "ai WANT dhis",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'd like this.",
+      "I want this one."
+     ],
+     "rw_also": [
+      "Ndashaka iki.",
+      "Ndagishaka."
+     ]
     },
     {
      "id": "w01d5-p04",
@@ -730,7 +887,15 @@
      "rw": "Akira.",
      "say": "HIR yu ar",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Here it is.",
+      "Here you go."
+     ],
+     "rw_also": [
+      "Ngaho.",
+      "Dore."
+     ]
     },
     {
      "id": "w01d5-p05",
@@ -740,7 +905,10 @@
      "ex": {
       "en": "I have money.",
       "rw": "Mfite amafaranga."
-     }
+     },
+     "rw_also": [
+      "amafaranga"
+     ]
     },
     {
      "id": "w01d5-p06",
@@ -750,7 +918,14 @@
      "ex": {
       "en": "This is cheap.",
       "rw": "Iki kirahendutse."
-     }
+     },
+     "also": [
+      "not expensive"
+     ],
+     "rw_also": [
+      "bihendutse",
+      "-hendutse"
+     ]
     },
     {
      "id": "w01d5-p07",
@@ -760,7 +935,10 @@
      "ex": {
       "en": "This is expensive.",
       "rw": "Iki kirahenze."
-     }
+     },
+     "rw_also": [
+      "-henze"
+     ]
     },
     {
      "id": "w01d5-p08",
@@ -768,7 +946,15 @@
      "rw": "Nagufasha iki?",
      "say": "kan ai HELP yu",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "How can I help you?",
+      "May I help you?"
+     ],
+     "rw_also": [
+      "Nagufasha?",
+      "Ngufashe iki?"
+     ]
     },
     {
      "id": "w01d5-p09",
@@ -783,7 +969,13 @@
      "en": "No, thank you.",
      "rw": "Oya, murakoze.",
      "say": "no, THANK yu",
-     "ex": null
+     "ex": null,
+     "also": [
+      "No, thanks."
+     ],
+     "rw_also": [
+      "Oya, urakoze."
+     ]
     }
    ],
    "dialogue": [
@@ -883,21 +1075,42 @@
      "en": "Please say it again.",
      "rw": "Ongera ubivuge.",
      "say": "pliiz SEI it a-GEN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Say it again, please.",
+      "Please say that again."
+     ],
+     "rw_also": [
+      "Ongera uvuge."
+     ]
     },
     {
      "id": "w01d6-p03",
      "en": "Slowly, please.",
      "rw": "Buhoro buhoro.",
      "say": "SLO-li, pliiz",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Please speak slowly.",
+      "Speak slowly, please.",
+      "More slowly, please."
+     ],
+     "rw_also": [
+      "Vuga buhoro."
+     ]
     },
     {
      "id": "w01d6-p04",
      "en": "What does this mean?",
      "rw": "Ibi bisobanura iki?",
      "say": "wat daz dhis MIIN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "What does it mean?"
+     ],
+     "rw_also": [
+      "Bivuga iki?"
+     ]
     },
     {
      "id": "w01d6-p05",
@@ -912,14 +1125,24 @@
      "en": "I don't know.",
      "rw": "Simbizi.",
      "say": "ai dont NO",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Ntabwo mbizi."
+     ]
     },
     {
      "id": "w01d6-p07",
      "en": "Sorry.",
      "rw": "Mbabarira.",
      "say": "SA-ri",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm sorry."
+     ],
+     "rw_also": [
+      "Pole.",
+      "Ihangane."
+     ]
     },
     {
      "id": "w01d6-p08",
@@ -927,21 +1150,36 @@
      "rw": "Imbabazi.",
      "say": "ik-SKYUUZ mi",
      "ex": null,
-     "check": true
+     "check": true,
+     "rw_also": [
+      "Mbabarira."
+     ]
     },
     {
      "id": "w01d6-p09",
      "en": "No problem.",
      "rw": "Nta kibazo.",
      "say": "no PRA-blam",
-     "ex": null
+     "ex": null,
+     "also": [
+      "No worries."
+     ],
+     "rw_also": [
+      "Ntacyo bitwaye."
+     ]
     },
     {
      "id": "w01d6-p10",
      "en": "OK, I understand.",
      "rw": "Sawa, ndabyumva.",
      "say": "o-KEI, ai an-der-STAND",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I understand."
+     ],
+     "rw_also": [
+      "Ndumva."
+     ]
     }
    ],
    "dialogue": [

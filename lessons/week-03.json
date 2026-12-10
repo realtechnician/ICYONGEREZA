@@ -48,14 +48,20 @@
      "en": "I wake up at six.",
      "rw": "Mbyuka saa kumi n'ebyiri.",
      "say": "ai weik AP at SIKS",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I get up at six."
+     ]
     },
     {
      "id": "w03d1-p02",
      "en": "I eat breakfast.",
      "rw": "Mfata ifunguro rya mu gitondo.",
      "say": "ai iit BREK-fast",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I have breakfast."
+     ]
     },
     {
      "id": "w03d1-p03",
@@ -89,14 +95,23 @@
      "ex": {
       "en": "I go home at seven.",
       "rw": "Ntaha saa moya."
-     }
+     },
+     "rw_also": [
+      "Ntaha."
+     ]
     },
     {
      "id": "w03d1-p07",
      "en": "I sleep at ten.",
      "rw": "Ndyama saa yine.",
      "say": "ai SLIIP at TEN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I go to bed at ten."
+     ],
+     "rw_also": [
+      "Ndaryama saa yine."
+     ]
     },
     {
      "id": "w03d1-p08",
@@ -107,7 +122,10 @@
       "en": "First I eat breakfast.",
       "rw": "Mbanza gufata ifunguro rya mu gitondo."
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "mbere"
+     ]
     },
     {
      "id": "w03d1-p09",
@@ -117,7 +135,14 @@
      "ex": {
       "en": "Then I go to work.",
       "rw": "Hanyuma nkajya ku kazi."
-     }
+     },
+     "also": [
+      "after that",
+      "next"
+     ],
+     "rw_also": [
+      "nyuma"
+     ]
     },
     {
      "id": "w03d1-p10",
@@ -233,14 +258,24 @@
      "en": "What do you do?",
      "rw": "Ukora iki?",
      "say": "wat du yu DUU",
-     "ex": null
+     "ex": null,
+     "also": [
+      "What's your job?",
+      "What is your work?"
+     ],
+     "rw_also": [
+      "Ukora akahe kazi?"
+     ]
     },
     {
      "id": "w03d2-p02",
      "en": "I have a shop.",
      "rw": "Mfite iduka.",
      "say": "ai hav a SHAP",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Mfite butike."
+     ]
     },
     {
      "id": "w03d2-p03",
@@ -250,14 +285,20 @@
      "ex": {
       "en": "I sell rice and beans.",
       "rw": "Ncuruza umuceri n'ibishyimbo."
-     }
+     },
+     "rw_also": [
+      "Ndacuruza ..."
+     ]
     },
     {
      "id": "w03d2-p04",
      "en": "I work in a shop.",
      "rw": "Nkora mu iduka.",
      "say": "ai WERK in a SHAP",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Nkora muri butike."
+     ]
     },
     {
      "id": "w03d2-p05",
@@ -267,7 +308,13 @@
      "ex": {
       "en": "I have many customers.",
       "rw": "Mfite abakiriya benshi."
-     }
+     },
+     "also": [
+      "a client"
+     ],
+     "rw_also": [
+      "umuguzi"
+     ]
     },
     {
      "id": "w03d2-p06",
@@ -289,7 +336,11 @@
       "en": "I'm busy today.",
       "rw": "Uyu munsi mfite akazi kenshi."
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "mpuze",
+      "ndahuze"
+     ]
     },
     {
      "id": "w03d2-p08",
@@ -316,7 +367,13 @@
      "ex": {
       "en": "I like my job.",
       "rw": "Nkunda akazi kanjye."
-     }
+     },
+     "also": [
+      "work"
+     ],
+     "rw_also": [
+      "umurimo"
+     ]
     },
     {
      "id": "w03d2-p11",
@@ -415,14 +472,21 @@
      "en": "Where is the bus station?",
      "rw": "Gare iri he?",
      "say": "wer iz dha BAS stei-shan",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Gare ya bisi iri he?"
+     ]
     },
     {
      "id": "w03d3-p02",
      "en": "I'm going to town.",
      "rw": "Ngiye mu mujyi.",
      "say": "aim GO-ing tu TAUN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm going to the city.",
+      "I'm going into town."
+     ]
     },
     {
      "id": "w03d3-p03",
@@ -436,7 +500,13 @@
      "en": "Stop here, please.",
      "rw": "Hagarara hano.",
      "say": "STAP hir, pliiz",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Please stop here."
+     ],
+     "rw_also": [
+      "Hagarara aha."
+     ]
     },
     {
      "id": "w03d3-p05",
@@ -457,7 +527,14 @@
      "en": "Go straight.",
      "rw": "Komeza imbere.",
      "say": "go STREIT",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Go straight on.",
+      "Go straight ahead."
+     ],
+     "rw_also": [
+      "Genda imbere."
+     ]
     },
     {
      "id": "w03d3-p08",
@@ -471,7 +548,11 @@
      "en": "It's near.",
      "rw": "Ni hafi.",
      "say": "its NIR",
-     "ex": null
+     "ex": null,
+     "also": [
+      "It's close.",
+      "It's not far."
+     ]
     },
     {
      "id": "w03d3-p10",
@@ -481,14 +562,20 @@
      "ex": {
       "en": "I take a moto to work.",
       "rw": "Ntega moto njya ku kazi."
-     }
+     },
+     "also": [
+      "a motorbike / a bus"
+     ]
     },
     {
      "id": "w03d3-p11",
      "en": "Let's go.",
      "rw": "Tugende.",
      "say": "lets GO",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Tujyende."
+     ]
     }
    ],
    "dialogue": [
@@ -586,21 +673,38 @@
      "en": "Who is calling, please?",
      "rw": "Ni nde uhamagaye?",
      "say": "huu iz KO-ling, pliiz",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Who's calling?",
+      "Who is speaking, please?"
+     ]
     },
     {
      "id": "w03d4-p03",
      "en": "Can I speak to Grace?",
      "rw": "Nashobora kuvugana na Grace?",
      "say": "kan ai SPIIK tu Grace",
-     "ex": null
+     "ex": null,
+     "also": [
+      "May I speak to Grace?",
+      "Can I talk to Grace?",
+      "Could I speak to Grace?"
+     ]
     },
     {
      "id": "w03d4-p04",
      "en": "One moment, please.",
      "rw": "Tegereza gato.",
      "say": "wan MO-mant, pliiz",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Just a moment, please.",
+      "Wait a moment, please.",
+      "Hold on, please."
+     ],
+     "rw_also": [
+      "Akanya gato."
+     ]
     },
     {
      "id": "w03d4-p05",
@@ -615,7 +719,12 @@
      "rw": "Wavuga cyane?",
      "say": "kan yu spiik LAU-der",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Can you speak up?",
+      "Please speak louder.",
+      "Could you speak louder?"
+     ]
     },
     {
      "id": "w03d4-p07",
@@ -623,14 +732,25 @@
      "rw": "Ndaguhamagara nyuma.",
      "say": "ail kol yu BAK",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "I'll call you later.",
+      "I will call you back later."
+     ]
     },
     {
      "id": "w03d4-p08",
      "en": "Send me a message.",
      "rw": "Nyoherereza ubutumwa.",
      "say": "SEND mi a ME-sij",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Text me.",
+      "Send me a text."
+     ],
+     "rw_also": [
+      "Nyandikira ubutumwa."
+     ]
     },
     {
      "id": "w03d4-p09",
@@ -647,7 +767,13 @@
      "en": "Thank you for calling.",
      "rw": "Murakoze guhamagara.",
      "say": "THANK yu for KO-ling",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Thanks for calling."
+     ],
+     "rw_also": [
+      "Urakoze guhamagara."
+     ]
     }
    ],
    "dialogue": [
@@ -740,7 +866,11 @@
      "en": "What are you looking for?",
      "rw": "Urashaka iki?",
      "say": "wat ar yu LU-king for",
-     "ex": null
+     "ex": null,
+     "also": [
+      "What do you want?",
+      "What do you need?"
+     ]
     },
     {
      "id": "w03d5-p02",
@@ -767,14 +897,26 @@
      "en": "Sorry, we don't have it.",
      "rw": "Mbabarira, ntabyo dufite.",
      "say": "SA-ri, wi dont HAV it",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Sorry, we don't have that.",
+      "Sorry, we haven't got it."
+     ]
     },
     {
      "id": "w03d5-p05",
      "en": "It's finished.",
      "rw": "Byashize.",
      "say": "its FI-nisht",
-     "ex": null
+     "ex": null,
+     "also": [
+      "It's sold out.",
+      "We're out of it."
+     ],
+     "rw_also": [
+      "Byarangiye.",
+      "Byabuze."
+     ]
     },
     {
      "id": "w03d5-p06",
@@ -789,21 +931,33 @@
      "rw": "Urashaka igikapu?",
      "say": "du yu want a BAG",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Would you like a bag?"
+     ]
     },
     {
      "id": "w03d5-p08",
      "en": "Is that all?",
      "rw": "Ni ibyo gusa?",
      "say": "iz dhat OL",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Anything else?"
+     ]
     },
     {
      "id": "w03d5-p09",
      "en": "Have a nice day!",
      "rw": "Umunsi mwiza!",
      "say": "hav a nais DEI",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Have a good day!"
+     ],
+     "rw_also": [
+      "Ugire umunsi mwiza!"
+     ]
     },
     {
      "id": "w03d5-p10",
@@ -811,7 +965,13 @@
      "rw": "Nta kibazo. (igisubizo kuri \"thank you\")",
      "say": "yor WEL-kam",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "No problem."
+     ],
+     "rw_also": [
+      "Ntacyo bitwaye."
+     ]
     }
    ],
    "dialogue": [
@@ -907,7 +1067,13 @@
      "ex": {
       "en": "I want a big bag.",
       "rw": "Ndashaka igikapu kinini."
-     }
+     },
+     "also": [
+      "large / small"
+     ],
+     "rw_also": [
+      "-nini / -to (kinini, rinini, munini …)"
+     ]
     },
     {
      "id": "w03d6-p02",
@@ -917,7 +1083,10 @@
      "ex": {
       "en": "This phone is new.",
       "rw": "Iyi telefoni ni nshya."
-     }
+     },
+     "rw_also": [
+      "-shya / -shaje (gishya, rishya …)"
+     ]
     },
     {
      "id": "w03d6-p03",
@@ -927,7 +1096,10 @@
      "ex": {
       "en": "This rice is good.",
       "rw": "Uyu muceri ni mwiza."
-     }
+     },
+     "rw_also": [
+      "-iza / -bi (cyiza, mwiza, kibi, mubi …)"
+     ]
     },
     {
      "id": "w03d6-p04",
@@ -969,7 +1141,10 @@
      "rw": "Ni irihe bara?",
      "say": "wat KA-ler iz it",
      "ex": null,
-     "check": true
+     "check": true,
+     "rw_also": [
+      "Ifite irihe bara?"
+     ]
     },
     {
      "id": "w03d6-p09",
@@ -977,7 +1152,10 @@
      "rw": "Ufite igito?",
      "say": "du yu hav a SMOL wan",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Have you got a small one?"
+     ]
     },
     {
      "id": "w03d6-p10",

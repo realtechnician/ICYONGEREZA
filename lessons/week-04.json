@@ -71,7 +71,13 @@
      "rw": "Agira neza.",
      "say": "shi iz KAIND",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "She is nice."
+     ],
+     "rw_also": [
+      "Ni umugwaneza."
+     ]
     },
     {
      "id": "w04d1-p05",
@@ -125,7 +131,10 @@
      "en": "She is ten years old.",
      "rw": "Afite imyaka icumi.",
      "say": "shi iz TEN yirz old",
-     "ex": null
+     "ex": null,
+     "also": [
+      "She is ten."
+     ]
     }
    ],
    "dialogue": [
@@ -260,7 +269,10 @@
       "en": "I have a book. The book is new.",
       "rw": "Mfite igitabo. Icyo gitabo ni gishya."
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "igitabo (kimwe) / cya gitabo"
+     ]
     },
     {
      "id": "w04d2-p07",
@@ -396,14 +408,25 @@
      "en": "Can you reduce the price?",
      "rw": "Wagabanya igiciro?",
      "say": "kan yu ri-DUUS dha PRAIS",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Can you lower the price?",
+      "Can you give me a discount?"
+     ],
+     "rw_also": [
+      "Wagabanyaho?"
+     ]
     },
     {
      "id": "w04d3-p03",
      "en": "It's the last price.",
      "rw": "Ni igiciro cya nyuma.",
      "say": "its dha LAST PRAIS",
-     "ex": null
+     "ex": null,
+     "also": [
+      "It's my last price.",
+      "That's the final price."
+     ]
     },
     {
      "id": "w04d3-p04",
@@ -419,7 +442,11 @@
      "rw": "Wishyura kashi cyangwa Mobile Money?",
      "say": "du yu pei KASH or MO-bl MA-ni",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "Will you pay cash or Mobile Money?",
+      "Cash or Mobile Money?"
+     ]
     },
     {
      "id": "w04d3-p06",
@@ -437,7 +464,10 @@
       "en": "Do you want a receipt?",
       "rw": "Urashaka fagitire?"
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "inyemezabwishyu"
+     ]
     },
     {
      "id": "w04d3-p08",
@@ -447,21 +477,37 @@
      "ex": {
       "en": "The total is five thousand francs.",
       "rw": "Igiteranyo ni amafaranga ibihumbi bitanu."
-     }
+     },
+     "rw_also": [
+      "byose hamwe"
+     ]
     },
     {
      "id": "w04d3-p09",
      "en": "Thank you, come again!",
      "rw": "Murakoze, muzagaruke!",
      "say": "THANK yu, kam a-GEN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Thanks, come again!"
+     ],
+     "rw_also": [
+      "Urakoze, uzagaruke!"
+     ]
     },
     {
      "id": "w04d3-p10",
      "en": "How much is the total?",
      "rw": "Igiteranyo ni angahe?",
      "say": "hau MAC iz dha TO-tl",
-     "ex": null
+     "ex": null,
+     "also": [
+      "What's the total?",
+      "How much is it altogether?"
+     ],
+     "rw_also": [
+      "Byose hamwe ni angahe?"
+     ]
     }
    ],
    "dialogue": [
@@ -560,21 +606,30 @@
      "en": "I'm happy.",
      "rw": "Ndishimye.",
      "say": "aim HA-pi",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Nishimye."
+     ]
     },
     {
      "id": "w04d4-p02",
      "en": "I'm tired.",
      "rw": "Ndananiwe.",
      "say": "aim TAI-erd",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Ndarushye."
+     ]
     },
     {
      "id": "w04d4-p03",
      "en": "I'm hungry.",
      "rw": "Ndashonje.",
      "say": "aim HAN-gri",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Mfite inzara."
+     ]
     },
     {
      "id": "w04d4-p04",
@@ -588,14 +643,23 @@
      "en": "I'm sick.",
      "rw": "Ndarwaye.",
      "say": "aim SIK",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm ill."
+     ]
     },
     {
      "id": "w04d4-p06",
      "en": "I have a headache.",
      "rw": "Ndwaye umutwe.",
      "say": "ai hav a HED-eik",
-     "ex": null
+     "ex": null,
+     "also": [
+      "My head hurts."
+     ],
+     "rw_also": [
+      "Umutwe urandya."
+     ]
     },
     {
      "id": "w04d4-p07",
@@ -610,7 +674,14 @@
      "rw": "Ufite ikihe kibazo?",
      "say": "wats RONG",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "What's the matter?",
+      "What's the problem?"
+     ],
+     "rw_also": [
+      "Byagenze bite?"
+     ]
     },
     {
      "id": "w04d4-p09",
@@ -618,14 +689,24 @@
      "rw": "Ndumva meze neza.",
      "say": "ai fiil BE-ter",
      "ex": null,
-     "check": true
+     "check": true,
+     "also": [
+      "I'm feeling better.",
+      "I'm better."
+     ],
+     "rw_also": [
+      "Noroherwa."
+     ]
     },
     {
      "id": "w04d4-p10",
      "en": "Get well soon!",
      "rw": "Urware ubukira!",
      "say": "get wel SUUN",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Ukire vuba!"
+     ]
     }
    ],
    "dialogue": [
@@ -745,7 +826,14 @@
      "en": "Can you help me?",
      "rw": "Wamfasha?",
      "say": "kan yu HELP mi",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Could you help me?",
+      "Please help me."
+     ],
+     "rw_also": [
+      "Ushobora kumfasha?"
+     ]
     },
     {
      "id": "w04d5-p05",
@@ -753,7 +841,10 @@
      "rw": "Yego, nabishobora.",
      "say": "yes, ai KAN",
      "ex": null,
-     "check": true
+     "check": true,
+     "rw_also": [
+      "Yego, ndabishoboye."
+     ]
     },
     {
      "id": "w04d5-p06",
@@ -775,7 +866,10 @@
      "en": "Can I pay tomorrow?",
      "rw": "Nakwishyura ejo?",
      "say": "kan ai PEI tu-MA-ro",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Can I pay you tomorrow?"
+     ]
     },
     {
      "id": "w04d5-p09",
@@ -796,7 +890,10 @@
      "en": "Can you speak English?",
      "rw": "Uvuga Icyongereza?",
      "say": "kan yu spiik ING-glish",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Do you speak English?"
+     ]
     }
    ],
    "dialogue": [
@@ -891,7 +988,13 @@
      "en": "I'm a businesswoman.",
      "rw": "Ndi umucuruzi.",
      "say": "aim a BIZ-nis-wu-man",
-     "ex": null
+     "ex": null,
+     "also": [
+      "I'm a trader."
+     ],
+     "rw_also": [
+      "Ndi rwiyemezamirimo."
+     ]
     },
     {
      "id": "w04d6-p03",
@@ -958,7 +1061,13 @@
      "en": "Thank you for listening.",
      "rw": "Murakoze kunyumva.",
      "say": "THANK yu for LI-sa-ning",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Thanks for listening."
+     ],
+     "rw_also": [
+      "Urakoze kunyumva."
+     ]
     }
    ],
    "dialogue": [

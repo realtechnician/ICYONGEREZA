@@ -102,7 +102,10 @@
      "ex": {
       "en": "The shop is closed on Sunday.",
       "rw": "Iduka rifunze ku cyumweru."
-     }
+     },
+     "rw_also": [
+      "Ku cyumweru"
+     ]
     },
     {
      "id": "w02d1-p08",
@@ -120,7 +123,10 @@
      "ex": {
       "en": "The shop is open.",
       "rw": "Iduka rirafunguye."
-     }
+     },
+     "rw_also": [
+      "birafunguye / birafunze"
+     ]
     },
     {
      "id": "w02d1-p10",
@@ -141,7 +147,13 @@
      "ex": {
       "en": "I learn English every day.",
       "rw": "Niga Icyongereza buri munsi."
-     }
+     },
+     "also": [
+      "each day"
+     ],
+     "rw_also": [
+      "iminsi yose"
+     ]
     }
    ],
    "dialogue": [
@@ -279,7 +291,10 @@
      "ex": {
       "en": "It's one hundred francs.",
       "rw": "Ni amafaranga ijana."
-     }
+     },
+     "also": [
+      "a hundred"
+     ]
     },
     {
      "id": "w02d2-p08",
@@ -289,7 +304,10 @@
      "ex": {
       "en": "It's one thousand francs.",
       "rw": "Ni amafaranga igihumbi."
-     }
+     },
+     "also": [
+      "a thousand"
+     ]
     },
     {
      "id": "w02d2-p09",
@@ -299,7 +317,10 @@
      "ex": {
       "en": "How many do you want?",
       "rw": "Urashaka bingahe?"
-     }
+     },
+     "rw_also": [
+      "Ni bingahe?"
+     ]
     },
     {
      "id": "w02d2-p10",
@@ -310,7 +331,10 @@
       "en": "Here is your change.",
       "rw": "Dore amafaranga yawe agarurwa."
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "amafaranga asigaye"
+     ]
     }
    ],
    "dialogue": [
@@ -458,7 +482,10 @@
      "ex": {
       "en": "I need water.",
       "rw": "Nkeneye amazi."
-     }
+     },
+     "rw_also": [
+      "amazi yo kunywa"
+     ]
     },
     {
      "id": "w02d3-p09",
@@ -478,21 +505,41 @@
      "ex": {
       "en": "I'd like some bread.",
       "rw": "Ndashaka umugati."
-     }
+     },
+     "also": [
+      "I would like ..."
+     ],
+     "rw_also": [
+      "Nifuza ..."
+     ]
     },
     {
      "id": "w02d3-p11",
      "en": "Anything else?",
      "rw": "Hari ikindi?",
      "say": "E-ni-thing ELS",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Something else?",
+      "Anything more?"
+     ],
+     "rw_also": [
+      "Hari ikindi ukeneye?"
+     ]
     },
     {
      "id": "w02d3-p12",
      "en": "That's all.",
      "rw": "Ni ibyo gusa.",
      "say": "dhats OL",
-     "ex": null
+     "ex": null,
+     "also": [
+      "That's it.",
+      "Nothing else."
+     ],
+     "rw_also": [
+      "Ni ibyo."
+     ]
     }
    ],
    "dialogue": [
@@ -588,7 +635,10 @@
      "ex": {
       "en": "This is my shop.",
       "rw": "Iri ni iduka ryanjye."
-     }
+     },
+     "rw_also": [
+      "uyu, iri, iyi, aka … (bihinduka bitewe n'ijambo)"
+     ]
     },
     {
      "id": "w02d4-p02",
@@ -598,7 +648,10 @@
      "ex": {
       "en": "That is my house.",
       "rw": "Iriya ni inzu yanjye."
-     }
+     },
+     "rw_also": [
+      "uriya, riria, iriya … (bihinduka bitewe n'ijambo)"
+     ]
     },
     {
      "id": "w02d4-p03",
@@ -608,7 +661,10 @@
      "ex": {
       "en": "These are cheap.",
       "rw": "Ibi birahendutse."
-     }
+     },
+     "rw_also": [
+      "aba, aya, izi … (bihinduka bitewe n'ijambo)"
+     ]
     },
     {
      "id": "w02d4-p04",
@@ -618,7 +674,10 @@
      "ex": {
       "en": "Those are expensive.",
       "rw": "Biriya birahenze."
-     }
+     },
+     "rw_also": [
+      "bariya, ariya, ziriya … (bihinduka bitewe n'ijambo)"
+     ]
     },
     {
      "id": "w02d4-p05",
@@ -628,7 +687,10 @@
      "ex": {
       "en": "Come here.",
       "rw": "Ngwino hano."
-     }
+     },
+     "rw_also": [
+      "aha"
+     ]
     },
     {
      "id": "w02d4-p06",
@@ -638,7 +700,11 @@
      "ex": {
       "en": "The market is there.",
       "rw": "Isoko riri hariya."
-     }
+     },
+     "rw_also": [
+      "aho",
+      "harya"
+     ]
     },
     {
      "id": "w02d4-p07",
@@ -666,7 +732,15 @@
      "en": "Which one?",
      "rw": "Ni ikihe?",
      "say": "wic WAN",
-     "ex": null
+     "ex": null,
+     "also": [
+      "Which?"
+     ],
+     "rw_also": [
+      "Ikihe?",
+      "Iyihe?",
+      "Irihe?"
+     ]
     },
     {
      "id": "w02d4-p11",
@@ -768,14 +842,21 @@
      "en": "What time is it?",
      "rw": "Ni saa ngahe?",
      "say": "wat TAIM iz it",
-     "ex": null
+     "ex": null,
+     "also": [
+      "What's the time?"
+     ]
     },
     {
      "id": "w02d5-p02",
      "en": "It's seven o'clock.",
      "rw": "Ni saa moya.",
      "say": "its SE-van a-KLAK",
-     "ex": null
+     "ex": null,
+     "also": [
+      "It's seven.",
+      "It is 7:00."
+     ]
     },
     {
      "id": "w02d5-p03",
@@ -785,7 +866,10 @@
      "ex": {
       "en": "It's half past eight.",
       "rw": "Ni saa mbiri n'igice."
-     }
+     },
+     "also": [
+      "eight thirty"
+     ]
     },
     {
      "id": "w02d5-p04",
@@ -833,7 +917,14 @@
       "en": "I'm busy now.",
       "rw": "Ubu mfite akazi kenshi."
      },
-     "check": true
+     "check": true,
+     "also": [
+      "right now"
+     ],
+     "rw_also": [
+      "nonaha",
+      "ubungubu"
+     ]
     },
     {
      "id": "w02d5-p09",
@@ -844,7 +935,11 @@
       "en": "See you later.",
       "rw": "Turi bubonane."
      },
-     "check": true
+     "check": true,
+     "rw_also": [
+      "nyuma yaho",
+      "hanyuma"
+     ]
     },
     {
      "id": "w02d5-p10",
@@ -858,14 +953,20 @@
      "en": "We open at eight.",
      "rw": "Dufungura saa mbiri.",
      "say": "wi O-pan at EIT",
-     "ex": null
+     "ex": null,
+     "also": [
+      "We open at eight o'clock."
+     ]
     },
     {
      "id": "w02d5-p12",
      "en": "We close at seven.",
      "rw": "Dufunga saa moya.",
      "say": "wi KLOZ at SE-van",
-     "ex": null
+     "ex": null,
+     "also": [
+      "We close at seven o'clock."
+     ]
     }
    ],
    "dialogue": [
@@ -1005,7 +1106,10 @@
      "ex": {
       "en": "I like it very much.",
       "rw": "Ndabikunda cyane."
-     }
+     },
+     "also": [
+      "a lot"
+     ]
     },
     {
      "id": "w02d6-p07",
@@ -1032,7 +1136,10 @@
      "en": "I love my family.",
      "rw": "Nkunda umuryango wanjye cyane.",
      "say": "ai LAV mai FAM-li",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Nkunda cyane umuryango wanjye."
+     ]
     },
     {
      "id": "w02d6-p10",
@@ -1046,7 +1153,10 @@
      "en": "Me too.",
      "rw": "Nanjye.",
      "say": "mi TUU",
-     "ex": null
+     "ex": null,
+     "rw_also": [
+      "Nanjye ni uko."
+     ]
     }
    ],
    "dialogue": [
