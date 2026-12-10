@@ -31,7 +31,11 @@ Day 7 of each week is a test. She needs 80% to open the next week. Week 4 ends w
 ## Features
 
 - **Lively design.** Colours from the Rwandan flag, a rounded font, a greeting by time of day, a progress ring for today's six blocks and a coloured path of blocks with the next one pulsing. Steps slide in, right answers pop, wrong ones shake, and the speaker button ripples while the phone talks. Three, five or ten right answers in a row light a 🔥 combo with confetti, and finishing a block or test brings a medal and confetti. Flashcards flip over, dialogues look like a chat, and word tiles glide into place. Everything also works in dark mode, and the animations switch off if the phone is set to reduce motion.
-- **More than one right answer.** "I am fine thanks", "I'm fine, thank you" and "Fine, thank you." are all accepted. The app ignores capitals and punctuation, and treats contractions (I'm = I am), numbers (500 = five hundred) and US/UK spelling (color = colour) as the same. A one-letter slip in a long word counts as a typo, but "he" for "she" is a mistake. Multiple-choice questions never offer a "wrong" option that is actually also right.
+- **More than one right answer, judged fairly.** "I am fine thanks", "I'm fine, thank you" and "Fine, thank you." are all accepted. The app ignores capitals and punctuation, and treats contractions (I'm = I am), numbers (500 = five hundred, 5th = fifth), US/UK spelling (color = colour) and chat spellings (gonna, pls, u) as the same. A one-letter slip in a long word counts as a typo. Some near-misses are accepted with a short tip:
+  - Leaving out "please" is still right ("Say it again" for *Ongera ubivuge*), with a tip that "please" sounds more polite. The speaking check does not take marks off for it either.
+  - Kinyarwanda does not show he or she, so when translating *from* Kinyarwanda, "she" for "he" (and her/his, her/him) is accepted. It is still a mistake when the sentence says who it is ("He is my husband", a name like Grace) or when she is writing down what she heard.
+  - Kinyarwanda has no a, an or the, so "I need the pen" for "I need a pen" counts, but in yellow with a reminder to watch those little words.
+  - A wrong word, a missing -s ("She work") or a different noun is still wrong. Multiple-choice questions never offer a "wrong" option that is actually also right.
 - **Back button.** ← at the bottom (or the phone's back gesture) goes to the previous exercise.
 - **Resume.** ✕ closes a block and saves her place; the home screen shows "Komereza aho wari ugeze".
 - **Mistakes come back.** A wrong answer is asked again at the end of the block, and goes into **Imyitozo → Amakosa yanjye** until she gets it right.
@@ -81,7 +85,7 @@ The Kinyarwanda was written by an AI and will contain mistakes. In the app, open
    - optionally `also`: other English answers to accept (for example `["Hi."]` for "Hello."), and `rw_also`: other Kinyarwanda meanings (for example `["Bite?"]`). Add these whenever a phrase can be said more than one way;
    - she plays the speaker called `Benia` in the role-play.
 2. Add the week number to `lessons/index.json`.
-3. Add the new file name to the list in `sw.js` and raise the version number in `icyongereza-v4`, so phones pick up the update.
+3. Add the new file name to the list in `sw.js` and raise the version number in `icyongereza-v6` (for example to `-v7`), so phones pick up the update.
 
 ## Good to know
 

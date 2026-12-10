@@ -114,7 +114,9 @@ const NOAPOS = { im: 'i am', youre: 'you are', its: 'it is', thats: 'that is', w
   dont: 'do not', doesnt: 'does not', didnt: 'did not', cant: 'cannot', isnt: 'is not', arent: 'are not', ive: 'i have',
   theres: 'there is', hes: 'he is', shes: 'she is', lets: 'let us', havent: 'have not', wasnt: 'was not' };
 const SPELL = { color: 'colour', colors: 'colours', favorite: 'favourite', mom: 'mum', okay: 'ok', gray: 'grey', center: 'centre',
-  neighbor: 'neighbour', moto: 'moto', motorbike: 'motorbike', 'byebye': 'bye bye' };
+  neighbor: 'neighbour', moto: 'moto', motorbike: 'motorbike', 'byebye': 'bye bye', gonna: 'going to', wanna: 'want to',
+  gotta: 'have got to', pls: 'please', plz: 'please', u: 'you', thanx: 'thanks', thx: 'thanks', television: 'tv', telephone: 'phone',
+  liter: 'litre', liters: 'litres', meter: 'metre', meters: 'metres', theater: 'theatre' };
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -126,9 +128,15 @@ function numWords(n) {
   if (n < 1e6) return numWords(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? ' ' + numWords(n % 1000) : '');
   return String(n);
 }
+const ORD = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+function ordWords(n) { // 5 -> fifth, 21 -> twenty first
+  const w = numWords(n).split(' '), l = w.pop();
+  return [...w, ORD[l] || (l.endsWith('y') ? l.slice(0, -1) + 'ieth' : l + 'th')].join(' ');
+}
 function canon(s, digits) {
   s = ' ' + String(s || '').toLowerCase().replace(/[’‘`´]/g, "'") + ' ';
   s = s.replace(/(\d),(\d{3})/g, '$1$2').replace(/(\d+):00/g, "$1 o'clock").replace(/\.\.\./g, ' ').replace(/-/g, ' ');
+  s = s.replace(/\b(\d{1,3})(st|nd|rd|th)\b/g, (m, d) => ' ' + ordWords(+d) + ' ');
   s = s.replace(/[a-z]+'[a-z]+/g, w => CONTR[w] || w).replace(/\bcan not\b/g, 'cannot');
   s = s.replace(/'/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\d+/g, d => ' ' + (digits || d.length > 6 || (d.length > 1 && d[0] === '0') ? d.split('').map(x => ONES[+x]).join(' ') : numWords(+d)) + ' ');
   let w = s.trim().split(/\s+/).filter(Boolean).flatMap(x => (NOAPOS[x] || SPELL[x] || x).split(' '));
@@ -145,24 +153,61 @@ function lev(a, b) {
 }
 let KNOWN = new Set(['a', 'an', 'the', 'he', 'she', 'it', 'is', 'am', 'are', 'in', 'on', 'at', 'to', 'i', 'you', 'we', 'they',
   'his', 'her', 'my', 'your', 'this', 'that', 'these', 'those', 'not', 'no', 'yes', 'and', 'or', 'of', 'for', 'do', 'can']);
-// Is `input` one of the right answers? A small slip in a long word counts as a typo (still correct),
-// but a slip that makes another real word ("he" for "she") is a real mistake.
-function judge(input, answers) {
+// Words that only add politeness. Leaving one out, or adding one, is never a mistake.
+const SOFT = new Set(['please']);
+const SOFT_LEAD = new Set(['oh', 'well', 'ok', 'so']); // "Oh, ..." "Well, ..." at the start of a sentence
+const ARTICLES = new Set(['a', 'an', 'the']);
+// Kinyarwanda does not show whether "he" or "she" is meant ("Ni muremure" = he/she is tall), so when she translates
+// FROM Kinyarwanda either is right, unless the sentence itself says who it is (husband, sister, Grace...).
+const GENDER = { he: 'HE', she: 'HE', him: 'HIM', his: 'HIS', her: 'HIS', hers: 'HISS', himself: 'SELF', herself: 'SELF' };
+const GENDERED = new Set(['husband', 'wife', 'man', 'woman', 'men', 'women', 'boy', 'girl', 'boys', 'girls', 'brother', 'brothers',
+  'sister', 'sisters', 'son', 'sons', 'daughter', 'daughters', 'mother', 'mum', 'mama', 'father', 'dad', 'papa', 'aunt', 'uncle',
+  'grandmother', 'grandfather', 'mr', 'mrs', 'ms', 'miss', 'sir', 'madam', 'lady', 'businesswoman', 'businessman', 'king', 'queen',
+  'grace', 'alice', 'benia', 'eric', 'chris']);
+function sameWords(aw, iw) { // equal, or equal apart from small typos: 'exact' | 'typo' | null
+  if (aw.length !== iw.length) return null;
+  let diff = 0;
+  for (let k = 0; k < aw.length; k++) {
+    if (aw[k] === iw[k]) continue;
+    // a slip that makes another real word ("he" for "she") is a real mistake, not a typo
+    if (aw[k].length < 4 || KNOWN.has(iw[k]) || lev(aw[k], iw[k]) > (aw[k].length >= 8 ? 2 : 1)) return null;
+    diff++;
+  }
+  return diff ? 'typo' : 'exact';
+}
+const dropSoft = w => { const out = w.filter(x => !SOFT.has(x)); while (out.length > 2 && SOFT_LEAD.has(out[0])) out.shift(); return out.length ? out : w; };
+const neutral = w => w.map(x => GENDER[x] || x);
+const noArticles = w => { const out = w.filter(x => !ARTICLES.has(x)); return out.length ? out : w; };
+// Is `input` one of the right answers? Returns { ok, ans, typo, warn, notes }.
+//  - exact match, or a small typo in a long word: right
+//  - "please" left out or added: right (with a tip)
+//  - he/she swapped when translating from Kinyarwanda and nothing in the sentence says who: right (with a note)
+//  - only a / an / the missing, added or swapped: nearly right (counts, but shown in yellow)
+function judge(input, answers, opt = {}) {
   const c = canon(input);
   if (!c) return { ok: false };
-  const cands = answers.map(a => ({ raw: a, c: canon(a) }));
-  for (const a of cands) if (a.c === c) return { ok: true, ans: a.raw };
-  const iw = c.split(' ');
-  for (const a of cands) {
-    const aw = a.c.split(' ');
-    if (aw.length !== iw.length) continue;
-    let fine = true, diff = 0;
-    for (let k = 0; k < aw.length && fine; k++) {
-      if (aw[k] === iw[k]) continue;
-      diff++;
-      if (aw[k].length < 4 || KNOWN.has(iw[k]) || lev(aw[k], iw[k]) > (aw[k].length >= 8 ? 2 : 1)) fine = false;
+  const iw = c.split(' '), cands = answers.map(a => ({ raw: a, w: canon(a).split(' ') }));
+  const lv = [
+    { f: w => w },
+    { f: dropSoft, soft: true },
+    { f: w => neutral(dropSoft(w)), soft: true, gender: true },
+    { f: w => noArticles(opt.fromRw ? neutral(dropSoft(w)) : dropSoft(w)), soft: true, gender: opt.fromRw, art: true }
+  ];
+  for (const L of lv) {
+    if (L.gender && !opt.fromRw) continue;
+    for (const a of cands) {
+      if (L.gender && [...a.w, ...iw].some(x => GENDERED.has(x))) continue;
+      const m = sameWords(L.f(a.w), L.f(iw));
+      if (!m) continue;
+      const notes = [];
+      const has = (w, set) => w.some(x => set.has(x));
+      if (L.soft && has(a.w, SOFT) && !has(iw, SOFT)) notes.push('💡 Ushobora no kongeraho “please”: bigaragaza ikinyabupfura. · Adding “please” sounds more polite.');
+      if (L.gender && a.w.filter(x => GENDER[x]).join() !== iw.filter(x => GENDER[x]).join())
+        notes.push('💡 Mu Kinyarwanda ntibigaragara niba ari umugabo cyangwa umugore, bityo “he” na “she” byombi ni byo. · Kinyarwanda does not show he or she, so both are right.');
+      if (L.art && a.w.filter(x => ARTICLES.has(x)).join() !== iw.filter(x => ARTICLES.has(x)).join())
+        notes.push('⚠️ Witondere utujambo “a”, “an” na “the”. · Watch the little words a, an and the.');
+      return { ok: true, ans: a.raw, typo: m === 'typo', warn: m === 'typo' || (L.art && notes.some(n => n.startsWith('⚠️'))), notes: [...new Set(notes)] };
     }
-    if (fine && diff) return { ok: true, typo: true, ans: a.raw };
   }
   return { ok: false };
 }
@@ -328,8 +373,9 @@ function speechCheck(answers, alts) {
     const tw = canon(a).split(' ');
     for (const s of alts.flatMap(x => [canon(x), canon(x, true)])) {
       const sw = new Set(s.split(' '));
-      const marks = tw.map(w => ({ w, ok: sw.has(w) }));
-      const score = marks.filter(m => m.ok).length / tw.length;
+      const marks = tw.map(w => ({ w, ok: sw.has(w), soft: SOFT.has(w) && !sw.has(w) }));
+      const hard = marks.filter(m => !m.soft);
+      const score = hard.length ? hard.filter(m => m.ok).length / hard.length : 0;
       if (!best || score > best.score) best = { score, marks, said: s };
     }
   }
@@ -347,7 +393,7 @@ function sayWidget(answers) {
     const r = speechCheck(answers, alts), ok = r.score >= 0.7;
     (ok ? sfxGood : sfxBad)();
     out.replaceChildren(h('p', { class: 'fb ' + (ok ? 'good' : 'bad') }, ok ? '✓ Ni byo! Wavuze neza.' : 'Ongera ugerageze. Amagambo atukura ntiyumvikanye neza.'),
-      h('div', { class: 'marks' }, r.marks.map(m => [h('span', { class: 'mk ' + (m.ok ? 'ok' : 'no') }, m.w), ' '])),
+      h('div', { class: 'marks' }, r.marks.map(m => [h('span', { class: 'mk ' + (m.ok ? 'ok' : m.soft ? 'soft' : 'no') }, m.w), ' '])),
       h('small', {}, 'Telefoni yumvise: “' + r.said + '”'));
   } }, '🎤 Vuga');
   const wrap = h('div', {}, b, out, h('button', { class: 'link', onclick: () => { S.quiet.speak = Date.now() + 3600e3; save(); wrap.remove(); toast('Ntituzagusaba kuvuga mu isaha imwe. / No speaking for one hour.'); } }, '🙊 Sinshobora kuvuga ubu'));
@@ -505,7 +551,7 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
         if (ok && step.fix && step.item) fixMistake(step.item);
         if (!ok && step.retry && !step.isRetry && !o.test) st.steps.push(Object.assign({}, step, { isRetry: true }));
       }
-      const cls = info.cls || (ok ? (info.typo ? 'warn' : 'good') : 'bad');
+      const cls = info.cls || (ok ? (info.typo || info.warn ? 'warn' : 'good') : 'bad');
       const firstTry = !step.isRetry && st.res[st.i] === ok;
       if (ok && firstTry) st.combo++; else if (!ok) st.combo = 0;
       const milestone = ok && [3, 5, 10, 15, 20, 30].includes(st.combo);
@@ -514,11 +560,12 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
       if (cls === 'bad') replay(body.querySelector('.card, .slot'), 'shake');
       sheet.className = 'sheet ' + cls;
       sheet.replaceChildren(); add(sheet, h('div', { class: 'ico', 'aria-hidden': 'true' }, cls === 'bad' ? '✗' : cls === 'warn' ? '!' : '✓'), h('div', { class: 'sbody' },
-        h('div', { class: 'sh-t' }, (info.title || (ok ? (info.typo ? 'Hafi cyane! Witondere imyandikire.' : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : 'Si byo')).replace(/^[✓✗]\s*/, '')),
+        h('div', { class: 'sh-t' }, (info.title || (ok ? (info.typo ? 'Hafi cyane! Witondere imyandikire.' : info.warn ? 'Hafi! Byemewe, ariko witondere.' : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : 'Si byo')).replace(/^[✓✗]\s*/, '')),
         milestone && h('div', { class: 'sh-o' }, '🔥 ' + st.combo + ' bikurikiranye ni byo! · ' + st.combo + ' in a row!'),
         info.answer && h('div', { class: 'sh-a' }, h('span', {}, h('small', {}, ok ? 'Igisubizo: ' : 'Igisubizo nyacyo: '), h('b', {}, info.answer)),
           h('button', { class: 'mini', 'aria-label': 'Umva', onclick: () => speak(info.speak || info.answer) }, '🔊')),
         info.rw && h('div', { class: 'sh-o' }, info.rw),
+        (info.notes || []).map(n => h('div', { class: 'sh-n' }, n)),
         info.also && info.also.length && h('div', { class: 'sh-o' }, h('small', {}, 'Nanone byemewe / Also right: '), info.also.join(' · ')),
         info.rwAlso && info.rwAlso.length && h('div', { class: 'sh-o' }, h('small', {}, 'Mu Kinyarwanda nanone: '), info.rwAlso.join(' · '))));
       sheet.hidden = false;
@@ -648,8 +695,8 @@ function stepBuild(s, pool, mode) {
     const board = tileBoard(tileWords(s.en), extraWords(s.en, pool, 2), () => api.action('Reba ✓', check, board.value() !== ''));
     function check() {
       const v = board.value(); if (!v) return; board.lock();
-      const r = judge(v, [s.en, ...(s.also || [])]);
-      api.answer(r.ok, { typo: r.typo, answer: s.en, rw: s.rw, speak: s.en, say: r.ok ? null : s.en });
+      const r = judge(v, [s.en, ...(s.also || [])], { fromRw: !lis });
+      api.answer(r.ok, { typo: r.typo, warn: r.warn, notes: r.notes, answer: r.ok ? r.ans : s.en, rw: s.rw, speak: s.en, say: r.ok ? null : s.en });
     }
     add(el, lis ? Q('Tondeka amagambo wumvise', 'Put the words you hear in order') : Q('Hindura mu Cyongereza', 'Translate into English'),
       lis ? bigPlay(s.en) : h('div', { class: 'card' }, h('div', { class: 'rw big' }, s.rw)),
@@ -664,7 +711,7 @@ function stepDict(s) {
     function check() {
       if (!canon(inp.value)) return; inp.disabled = true;
       const r = judge(inp.value, [s.en, ...(s.also || [])]);
-      api.answer(r.ok, { typo: r.typo, answer: s.en, rw: s.rw, speak: s.en, say: r.ok ? null : s.en });
+      api.answer(r.ok, { typo: r.typo, warn: r.warn, notes: r.notes, answer: s.en, rw: s.rw, speak: s.en, say: r.ok ? null : s.en });
     }
     add(el, Q('Andika ibyo wumva', 'Type what you hear'), bigPlay(s.en), inp, quietLink(api));
     api.action('Reba ✓', check);
@@ -678,8 +725,8 @@ function stepType(it, pool, opt = {}) {
     const toggle = h('button', { class: 'link', onclick: () => { S.settings.bank = !S.settings.bank; save(); draw(); } });
     function check() {
       if (!canon(getVal())) return; lock();
-      const r = judge(getVal(), answers);
-      api.answer(r.ok, { typo: r.typo, answer: r.ok ? r.ans : it.en, speak: r.ok ? r.ans : it.en, also: answers.filter(a => a !== (r.ok ? r.ans : it.en)), say: r.ok ? null : it.en });
+      const r = judge(getVal(), answers, { fromRw: true });
+      api.answer(r.ok, { typo: r.typo, warn: r.warn, notes: r.notes, answer: r.ok ? r.ans : it.en, speak: r.ok ? r.ans : it.en, also: answers.filter(a => a !== (r.ok ? r.ans : it.en)), say: r.ok ? null : it.en });
     }
     function draw() {
       toggle.textContent = S.settings.bank ? '⌨️ Andika ukoresheje clavier' : '🧩 Hitamo mu magambo';
