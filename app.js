@@ -34,6 +34,46 @@ function rng(seed) { // small seeded random generator, so a half-finished block 
 }
 const shuffle = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function chunk(a, n) { const out = []; for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); if (out.length > 1 && out[out.length - 1].length < 2) out[out.length - 2].push(...out.pop()); return out; }
+const RM = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raw = html => { const t = document.createElement('span'); t.innerHTML = html; return t.firstChild; };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2H4z" fill="currentColor"/><path d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function stagger(root) { // children slide up one after another
+  if (RM()) return;
+  [...root.children].forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 10)); c.classList.remove('rise'); void c.offsetWidth; c.classList.add('rise'); });
+}
+function replay(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+const CONF = ['#12895c', '#1a95d1', '#fbc531', '#ff5d8f', '#7b61ff', '#ff8a2a'];
+function burst(x, y, n = 14, power = 1) { // a little explosion of coloured paper
+  if (RM() || !document.body.animate) return;
+  for (let k = 0; k < n; k++) {
+    const p = h('i', { class: 'conf' }); p.style.background = CONF[k % CONF.length];
+    if (k % 3 === 0) p.style.borderRadius = '50%';
+    document.body.append(p);
+    const a = Math.random() * Math.PI * 2, v = (50 + Math.random() * 130) * power, dx = Math.cos(a) * v, dy = Math.sin(a) * v - 90 * power, rot = Math.random() * 900 - 450;
+    p.animate([{ transform: `translate(${x}px,${y}px) rotate(0deg)`, opacity: 1 }, { transform: `translate(${x + dx}px,${y + dy + 260 * power}px) rotate(${rot}deg)`, opacity: 0 }],
+      { duration: 1000 + Math.random() * 800, easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => p.remove();
+  }
+}
+function confetti() { for (let k = 0; k < 5; k++) setTimeout(() => burst(innerWidth * (0.12 + 0.19 * k), innerHeight * 0.28, 18, 1.4), k * 110); }
+function burstAt(el, n, power) { if (!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n, power); }
+function countUp(el) { // numbers roll up from zero
+  const m = /^(\D*)(\d+)(.*)$/.exec(el.textContent);
+  if (!m || RM() || +m[2] < 2) return;
+  const to = +m[2], t0 = performance.now(), dur = 900;
+  const f = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = m[1] + Math.round(to * e) + m[3]; if (k < 1) requestAnimationFrame(f); };
+  el.textContent = m[1] + '0' + m[3]; requestAnimationFrame(f);
+}
+function ring(frac, big, sub, cls = '') { // round progress meter
+  const C = 251.33, el = h('div', { class: 'ring ' + cls });
+  el.append(raw(`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`));
+  add(el, h('div', { class: 'num' }, big, sub && h('small', {}, sub)));
+  const fg = el.querySelector('.fg'); frac = Math.max(0, Math.min(1, frac || 0));
+  if (!frac) fg.style.opacity = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = C * (1 - frac); }));
+  return el;
+}
+function bar(frac) { const i = h('i'); requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%'; })); return h('div', { class: 'pbar' }, i); }
+const badge = (emoji, soft) => h('div', { class: 'badge' + (soft ? ' soft' : '') }, h('div', { class: 'rays' }), h('div', { class: 'medal' }, emoji));
 function toast(msg, ms = 3500) {
   const t = h('div', { class: 'toast', role: 'status', onclick: () => t.remove() }, msg);
   document.body.append(t); setTimeout(() => t.remove(), ms);
@@ -54,6 +94,8 @@ function applySettings() {
   const r = document.documentElement;
   r.dataset.size = S.settings.size;
   if (S.settings.theme === 'auto') delete r.dataset.theme; else r.dataset.theme = S.settings.theme;
+  const dark = S.settings.theme === 'dark' || (S.settings.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0b1210' : '#f2f6f1';
 }
 applySettings();
 
@@ -202,7 +244,8 @@ function loadVoices() { if (hasTTS) voices = speechSynthesis.getVoices().filter(
 if (hasTTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 function voice() { return voices.find(v => v.name === S.settings.voice) || voices.find(v => /en[-_]US/i.test(v.lang)) || voices[0] || null; }
 let speakTok = 0, lastCancel = 0, curUtt = null;
-function stopAudio() { speakTok++; if (hasTTS) { speechSynthesis.cancel(); lastCancel = Date.now(); } }
+const talking = on => document.documentElement.classList.toggle('tts', on);
+function stopAudio() { speakTok++; talking(false); if (hasTTS) { speechSynthesis.cancel(); lastCancel = Date.now(); } }
 function speak(text, rate) {
   return new Promise(res => {
     if (!hasTTS || !text) return res();
@@ -218,7 +261,8 @@ function speak(text, rate) {
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
       u.rate = rate || S.settings.rate || 1;
       let fin = false;
-      const end = () => { if (!fin) { fin = true; res(); } };
+      const end = () => { if (!fin) { fin = true; if (tok === speakTok) talking(false); res(); } };
+      u.onstart = () => { if (tok === speakTok) talking(true); };
       u.onend = end;
       u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') ttsProblem(e.error); end(); };
       setTimeout(end, 2000 + text.length * 130 / u.rate);
@@ -237,7 +281,7 @@ const playBtns = text => h('div', { class: 'row' },
   h('button', { class: 'btn sec', onclick: () => speak(text) }, '🔊 Umva'),
   h('button', { class: 'btn sec', onclick: () => speak(text, 0.6) }, '🐢 Buhoro'));
 const bigPlay = (text, rate) => h('div', { class: 'bigplay' },
-  h('button', { class: 'play', 'aria-label': 'Umva', onclick: () => speak(text, rate) }, '🔊'),
+  h('button', { class: 'play', 'aria-label': 'Umva', onclick: () => speak(text, rate) }, raw(SPK)),
   h('button', { class: 'play slow', 'aria-label': 'Buhoro', onclick: () => speak(text, 0.6) }, '🐢'));
 // a sentence whose words can each be tapped to hear them alone
 function tapWords(text, cls = 'en') {
@@ -262,6 +306,7 @@ function tone(freqs, type = 'sine', dur = 0.11) {
 }
 const sfxGood = () => tone([660, 990]);
 const sfxTick = () => tone([880], 'sine', 0.07);
+const sfxWin = () => tone([523, 659, 784, 1047], 'sine', 0.1);
 const sfxBad = () => { tone([200, 160], 'triangle', 0.13); if (S.settings.sfx && navigator.vibrate) navigator.vibrate(60); };
 
 // speech recognition: checks her pronunciation word by word, where the browser supports it
@@ -373,7 +418,7 @@ function blockDone(day, k) {
 
 // ===================== navigation and the phone's back button =====================
 const app = () => $('#app');
-const put = (...kids) => app().replaceChildren(...kids.flat(Infinity).filter(keep));
+const put = (...kids) => { const a = app(); a.replaceChildren(...kids.flat(Infinity).filter(keep)); a.dataset.v = VIEW; if (VIEW !== 'run') stagger(a); };
 let VIEW = 'home', RUN = null, CLEAN = null, trapped = false;
 const PARENT = { phrases: 'practice', hands: 'practice', sounds: 'practice', check: 'progress', summary: 'home', gate: 'home' };
 function trap() { if (!trapped) { history.pushState({ t: Date.now() }, ''); trapped = true; } }
@@ -395,20 +440,22 @@ function go(v) {
 
 // ===================== the step runner (one exercise at a time) =====================
 const Q = (rw, en) => h('p', { class: 'q' }, rw, h('small', {}, en));
-const PRAISE = ['✓ Ni byo!', '✓ Byiza cyane!', '✓ Wakoze neza!', '✓ Ni ukuri!', '✓ Komereza aho!'];
+const PRAISE = ['Ni byo!', 'Byiza cyane!', 'Wakoze neza!', 'Ni ukuri!', 'Komereza aho!', 'Uri intwari!'];
 function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
   stopAudio();
   if (CLEAN) { CLEAN(); CLEAN = null; }
-  const st = { steps: o.steps, i: 0, res: {}, t0: Date.now() };
+  const st = { steps: o.steps, i: 0, res: {}, t0: Date.now(), combo: 0 };
   $('#nav').hidden = true;
   const fill = h('i'), cnt = h('span', { class: 'cnt' }), body = h('div', { class: 'stepbody' });
   const sheet = h('div', { class: 'sheet', hidden: true, 'aria-live': 'polite' });
   const backB = h('button', { class: 'btn ghost back', 'aria-label': 'Subira inyuma', title: 'Subira inyuma / Back', onclick: () => move(-1) }, '←');
   const main = h('button', { class: 'btn main' }, 'Komeza →');
+  const combo = h('span', { class: 'combo', hidden: true, title: 'Ibisubizo bikurikiranye · In a row' });
+  VIEW = 'run';
   put(
-    h('div', { class: 'runtop' }, h('button', { class: 'x', 'aria-label': 'Funga', title: 'Funga (aho ugeze harabikwa)', onclick: exit }, '✕'), h('div', { class: 'bar' }, fill), cnt),
+    h('div', { class: 'runtop' }, h('button', { class: 'x', 'aria-label': 'Funga', title: 'Funga (aho ugeze harabikwa)', onclick: exit }, '✕'), h('div', { class: 'bar' }, fill), combo, cnt),
     body, h('div', { class: 'foot' }, sheet, h('div', { class: 'footrow' }, backB, main)));
-  VIEW = 'run'; trap();
+  trap();
   const skipQ = s => s && s.audioOnly && quiet('listen');
   function exit() { stopAudio(); addTime(st.t0); RUN = null; go('home'); }
   function move(dir) {
@@ -419,7 +466,7 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
     st.i = j;
     if (o.key) { S.resume = { key: o.key, seed: o.seed, i: j }; save(); }
     if (j >= st.steps.length) return finish();
-    render();
+    render(dir);
   }
   function finish() {
     const mins = addTime(st.t0); RUN = null;
@@ -428,7 +475,7 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
     st.steps.forEach((s, i) => { if (s.graded && !s.isRetry && i in st.res) { n++; if (st.res[i]) ok++; } });
     o.done({ n, ok, mins });
   }
-  function render() {
+  function render(dir = 0) {
     const step = st.steps[st.i];
     window.__step = step;
     fill.style.width = (st.i / st.steps.length * 100) + '%';
@@ -436,7 +483,8 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
     backB.disabled = st.i === 0;
     sheet.hidden = true; main.hidden = false;
     body.replaceChildren(); window.scrollTo(0, 0);
-    if (step.isRetry) body.append(h('div', { class: 'tag' }, '🔁 Ongera ugerageze · Try again'));
+    body.className = 'stepbody'; if (dir && !RM()) { void body.offsetWidth; body.classList.add(dir > 0 ? 'in-r' : 'in-l'); }
+    if (step.isRetry) body.append(h('div', { class: 'tag retry' }, '🔁 Ongera ugerageze · Try again'));
     if (step.graded) api.wait(); else api.ready();
     step.render(body, api);
   }
@@ -458,15 +506,21 @@ function run(o) { // o: { steps, done(summary), key?, seed?, start?, test? }
         if (!ok && step.retry && !step.isRetry && !o.test) st.steps.push(Object.assign({}, step, { isRetry: true }));
       }
       const cls = info.cls || (ok ? (info.typo ? 'warn' : 'good') : 'bad');
-      (cls === 'bad' ? sfxBad : sfxGood)();
+      const firstTry = !step.isRetry && st.res[st.i] === ok;
+      if (ok && firstTry) st.combo++; else if (!ok) st.combo = 0;
+      const milestone = ok && [3, 5, 10, 15, 20, 30].includes(st.combo);
+      combo.hidden = st.combo < 2; combo.textContent = '🔥 ×' + st.combo; if (ok && st.combo >= 2) replay(combo, 'bump');
+      if (milestone) { sfxWin(); setTimeout(() => burstAt(main, 22, 0.9), 120); } else (cls === 'bad' ? sfxBad : sfxGood)();
+      if (cls === 'bad') replay(body.querySelector('.card, .slot'), 'shake');
       sheet.className = 'sheet ' + cls;
-      sheet.replaceChildren(); add(sheet,
-        h('div', { class: 'sh-t' }, info.title || (ok ? (info.typo ? '✓ Hafi cyane! Witondere imyandikire.' : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : '✗ Si byo')),
+      sheet.replaceChildren(); add(sheet, h('div', { class: 'ico', 'aria-hidden': 'true' }, cls === 'bad' ? '✗' : cls === 'warn' ? '!' : '✓'), h('div', { class: 'sbody' },
+        h('div', { class: 'sh-t' }, (info.title || (ok ? (info.typo ? 'Hafi cyane! Witondere imyandikire.' : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : 'Si byo')).replace(/^[✓✗]\s*/, '')),
+        milestone && h('div', { class: 'sh-o' }, '🔥 ' + st.combo + ' bikurikiranye ni byo! · ' + st.combo + ' in a row!'),
         info.answer && h('div', { class: 'sh-a' }, h('span', {}, h('small', {}, ok ? 'Igisubizo: ' : 'Igisubizo nyacyo: '), h('b', {}, info.answer)),
           h('button', { class: 'mini', 'aria-label': 'Umva', onclick: () => speak(info.speak || info.answer) }, '🔊')),
         info.rw && h('div', { class: 'sh-o' }, info.rw),
         info.also && info.also.length && h('div', { class: 'sh-o' }, h('small', {}, 'Nanone byemewe / Also right: '), info.also.join(' · ')),
-        info.rwAlso && info.rwAlso.length && h('div', { class: 'sh-o' }, h('small', {}, 'Mu Kinyarwanda nanone: '), info.rwAlso.join(' · ')));
+        info.rwAlso && info.rwAlso.length && h('div', { class: 'sh-o' }, h('small', {}, 'Mu Kinyarwanda nanone: '), info.rwAlso.join(' · '))));
       sheet.hidden = false;
       api.ready();
       if (info.say) speak(info.say);
@@ -494,7 +548,13 @@ function extraWords(en, pool, n) {
 function tileBoard(ws, extras, onchange) {
   const slot = h('div', { class: 'slot', 'aria-label': 'Igisubizo cyawe' }), bank = h('div', { class: 'tiles' });
   shuffle(ws.concat(extras)).forEach(w => {
-    const b = h('button', { class: 'tile', onclick: () => { if (b.parentNode === bank) { slot.append(b); speak(w, 0.9); } else bank.append(b); onchange && onchange(); } }, w);
+    const b = h('button', { class: 'tile', onclick: () => {
+      const r0 = b.getBoundingClientRect();
+      if (b.parentNode === bank) { slot.append(b); speak(w, 0.9); } else bank.append(b);
+      const r1 = b.getBoundingClientRect();
+      if (b.animate && !RM()) b.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      onchange && onchange();
+    } }, w);
     bank.append(b);
   });
   const el = h('div', {}, slot, bank);
@@ -507,7 +567,7 @@ const stepInfo = (...nodes) => ({ render(el) { add(el, ...nodes); } });
 function stepCard(it) {
   return { render(el) {
     add(el, h('div', { class: 'tag' }, '✨ Ijambo rishya · New'),
-      h('div', { class: 'card' }, tapWords(it.en), h('div', { class: 'say' }, it.say), h('div', { class: 'rw' }, it.rw),
+      h('div', { class: 'card new' }, tapWords(it.en), h('div', { class: 'say' }, it.say), h('div', { class: 'rw' }, it.rw),
         (it.rw_also || []).length && h('div', { class: 'also' }, h('small', {}, 'Bishobora no gusobanura:'), it.rw_also.map(a => h('span', { class: 'alt' }, a))),
         (it.also || []).length && h('div', { class: 'also' }, h('small', {}, 'Ushobora no kuvuga (kanda wumve):'), it.also.map(a => h('button', { class: 'alt', onclick: () => speak(a) }, a))),
         it.ex && h('div', { class: 'ex' }, tapWords(it.ex.en, 'exen'), h('div', { class: 'exrw' }, it.ex.rw),
@@ -568,7 +628,7 @@ function stepMatch(items) {
       const a = sel; sel = null; a.b.classList.remove('sel');
       if (a.it === it) {
         [a.b, b].forEach(x => { x.classList.add('done'); x.disabled = true; }); sfxTick();
-        if (--left === 0) api.answer(errs === 0, { title: errs ? '✓ Warangije! Amakosa: ' + errs : '✓ Byose ni byo!', cls: errs ? 'warn' : 'good' });
+        if (--left === 0) { if (!errs) burstAt(b, 16, 0.8); api.answer(errs === 0, { title: errs ? 'Warangije! Amakosa: ' + errs : 'Byose ni byo!', cls: errs ? 'warn' : 'good' }); }
       } else {
         errs++; sfxBad();
         [a.b, b].forEach(x => { x.classList.add('err'); setTimeout(() => x.classList.remove('err'), 600); });
@@ -641,12 +701,14 @@ function stepType(it, pool, opt = {}) {
 function stepFlash(it) { // spaced-review card that she grades herself
   return { graded: true, item: it, render(el, api) {
     api.hide();
-    const ans = h('div', { hidden: true }, h('div', { class: 'ex' }), tapWords(it.en), h('div', { class: 'say' }, it.say),
-      (it.also || []).length && h('div', { class: 'also' }, h('small', {}, 'Cyangwa:'), it.also.join(' · ')));
+    const flip = h('div', { class: 'flip' }, h('div', { class: 'fin' },
+      h('div', { class: 'card face' }, h('div', { class: 'rw big' }, it.rw), h('small', {}, '🤔 Bivuge mu Cyongereza · Say it in English')),
+      h('div', { class: 'card face back' }, h('div', { class: 'rw' }, it.rw), h('div', { class: 'ex' }), tapWords(it.en), h('div', { class: 'say' }, it.say),
+        (it.also || []).length && h('div', { class: 'also' }, h('small', {}, 'Cyangwa:'), it.also.join(' · ')))));
     const grades = h('div', { class: 'grades', hidden: true }, [['Sinabimenye', 'Forgot', 0, 'warn'], ['Byari bigoye', 'Hard', 1, 'sec'], ['Nari mbizi', 'Easy', 2, '']].map(([rw, en, q, c]) =>
       h('button', { class: 'btn ' + c, onclick: () => { if (api.first()) { grade(it.id, q); if (!q) mistake(it); } api.record(q > 0); (q ? sfxGood : sfxBad)(); api.next(); } }, rw, h('small', {}, en))));
-    const show = h('button', { class: 'btn', onclick: () => { ans.hidden = false; grades.hidden = false; show.hidden = true; speak(it.en); } }, '👁 Erekana igisubizo');
-    add(el, Q('Bivuge mu Cyongereza, hanyuma urebe', 'Say it in English, then check'), h('div', { class: 'card' }, h('div', { class: 'rw big' }, it.rw), ans), show, grades);
+    const show = h('button', { class: 'btn', onclick: () => { flip.classList.add('on'); grades.hidden = false; show.hidden = true; speak(it.en); } }, '👁 Erekana igisubizo');
+    add(el, Q('Bivuge mu Cyongereza, hanyuma urebe', 'Say it in English, then check'), flip, show, grades);
   } };
 }
 function stepShadow(s) {
@@ -670,8 +732,11 @@ function stepRole(line, me) { // role-play: the phone speaks the other person, s
 function stepDialogue(day) {
   return { render(el) {
     let token = 0;
-    const lines = day.dialogue.map(l => h('div', { class: 'line' + (l.who === 'Benia' ? ' me' : '') }, h('b', {}, l.who), tapWords(l.en, 'len'),
-      h('span', { class: 'lrw' }, l.rw), h('button', { class: 'mini', 'aria-label': 'Umva', onclick: () => { token++; speak(l.en); } }, '🔊')));
+    const AVC = ['#1a95d1', '#7b61ff', '#ff5d8f', '#11a99a', '#ff8a2a'];
+    const lines = day.dialogue.map((l, j) => h('div', { class: 'line' + (l.who === 'Benia' ? ' me' : ''), style: '--i:' + j },
+      h('span', { class: 'lav', 'aria-hidden': 'true', style: l.who === 'Benia' ? null : 'background:' + AVC[[...l.who].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length] }, l.who[0]),
+      h('div', { class: 'bub' }, h('b', {}, l.who), tapWords(l.en, 'len'), h('span', { class: 'lrw' }, l.rw),
+        h('button', { class: 'mini', 'aria-label': 'Umva', onclick: () => { token++; speak(l.en); } }, '🔊'))));
     const play = h('button', { class: 'btn sec', onclick: async () => {
       const my = ++token;
       for (let j = 0; j < lines.length; j++) {
@@ -777,18 +842,22 @@ function startBlock(day, k) {
   } });
 }
 const stat = (v, rw, en) => h('div', { class: 'stat' }, h('b', {}, String(v)), rw, h('br'), h('small', {}, en));
+const rollStats = () => document.querySelectorAll('#app .stat b').forEach(countUp);
 function summary(day, sum) {
   go('summary');
   const all = !!S.done[day.id], bl = S.blocks[day.id] || {}, nextB = BLOCKS.find(b => !bl[b.k]);
-  const pct = sum.n ? Math.round(sum.ok / sum.n * 100) : null;
-  put(h('div', { class: 'bigemoji' }, all ? '🎉' : pct === null || pct >= 80 ? '⭐' : '💪'),
-    h('h1', { class: 'center' }, all ? "Urangije isomo ry'uyu munsi!" : 'Wakoze neza!'),
-    h('p', { class: 'center en2' }, all ? "You finished today's lesson!" : 'Block finished.'),
+  const pct = sum.n ? Math.round(sum.ok / sum.n * 100) : null, great = all || pct === null || pct >= 80;
+  put(badge(all ? '🎉' : great ? '⭐' : '💪', !great),
+    h('h1', { class: 'center' }, all ? "Urangije isomo ry'uyu munsi!" : great ? 'Wakoze neza!' : 'Komeza utyo!'),
+    h('p', { class: 'center en2' }, all ? "You finished today's lesson!" : great ? 'Block finished. Well done!' : 'Block finished. Practice makes it easier.'),
     h('div', { class: 'stats' }, pct !== null && stat(pct + '%', 'Ibisubizo byiza', 'Correct first time'),
-      stat(Math.max(1, Math.round(sum.mins)) + ' min', 'Igihe', 'Time'), stat('🔥 ' + streak(), 'Iminsi ikurikiranye', 'Day streak')),
+      stat(Math.max(1, Math.round(sum.mins)) + ' min', 'Igihe', 'Time'), stat('🔥 ' + streak(), 'Iminsi ikurikiranye', 'Day streak'),
+      stat(BLOCKS.filter(b => bl[b.k]).length + '/6', 'Ibice byarangiye', 'Blocks today')),
     nextB && h('button', { class: 'btn', onclick: () => startBlock(day, nextB.k) }, nextB.ic + ' Komeza: ' + nextB.rw + ' →'),
     all && DAYS[dayIdx(day.id) + 1] && h('button', { class: 'btn', onclick: () => { S.cur = DAYS[dayIdx(day.id) + 1].id; save(); go('home'); } }, 'Umunsi ukurikira →'),
     h('button', { class: 'btn sec', onclick: () => go('home') }, 'Subira ahabanza'));
+  rollStats();
+  if (great) { sfxWin(); setTimeout(confetti, 250); }
 }
 
 // ===================== weekly test and gate =====================
@@ -805,7 +874,8 @@ function startTest(day) {
     if (pass && !(prev >= 80)) { S.freezes = Math.min(2, S.freezes + 1); earned = true; }
     if (pass && !day.gate) S.done[day.id] = S.done[day.id] || today();
     save(); go('summary');
-    put(h('div', { class: 'bigemoji' }, pass ? '🏆' : '💪'), h('h1', { class: 'center' }, 'Amanota: ' + score + '%'),
+    if (pass) { sfxWin(); setTimeout(confetti, 250); }
+    put(badge(pass ? '🏆' : '💪', !pass), h('h1', { class: 'center' }, 'Amanota: ' + score + '%'),
       h('p', { class: 'center' }, pass ? 'Watsinze! Wakoze neza cyane.' : "Ukeneye 80%. Subiramo amakosa yawe, hanyuma wongere ukore ikizamini."),
       h('p', { class: 'center en2' }, pass ? 'You passed!' : 'You need 80%. Practise your mistakes, then try again.'),
       earned && h('div', { class: 'note' }, '❄️ Wabonye uburinzi bw\'umunsi umwe: nusiba umunsi, iminsi yawe ikurikiranye ntizasubira kuri zeru.', h('br'), h('small', {}, 'You earned a streak freeze.')),
@@ -815,9 +885,9 @@ function startTest(day) {
 }
 function gate(day) {
   const g = day.gate; go('gate');
-  put(h('h1', {}, '🚪 Irembo'), h('p', { class: 'en2' }, 'Gate: ' + g.en), h('div', { class: 'box' }, g.rw),
-    h('div', { class: 'card left' }, h('small', {}, 'Urugero · Example'), tapWords(g.model, 'exen')), playBtns(g.model), recWidget(),
-    h('button', { class: 'btn', onclick: () => { S.gates[day.id] = today(); S.done[day.id] = S.done[day.id] || today(); save(); go('home'); } }, 'Narabikoze ✓ · I did it'),
+  put(badge('🚪', true), h('h1', { class: 'center' }, 'Irembo', h('small', {}, 'Gate')), h('p', { class: 'en2' }, 'Gate: ' + g.en), h('div', { class: 'note' }, g.rw),
+    h('div', { class: 'card left new' }, h('small', {}, 'Urugero · Example'), tapWords(g.model, 'exen')), playBtns(g.model), recWidget(),
+    h('button', { class: 'btn', onclick: () => { S.gates[day.id] = today(); S.done[day.id] = S.done[day.id] || today(); save(); sfxWin(); confetti(); go('home'); } }, 'Narabikoze ✓ · I did it'),
     h('button', { class: 'btn sec', onclick: () => go('home') }, 'Nzabikora nyuma · Later'));
 }
 
@@ -841,70 +911,98 @@ function matchGame() {
 }
 function practiceDone(sum) {
   go('summary');
-  put(h('div', { class: 'bigemoji' }, '⭐'), h('h1', { class: 'center' }, 'Wakoze neza!'),
+  put(badge('⭐'), h('h1', { class: 'center' }, 'Wakoze neza!'), h('p', { class: 'center en2' }, 'Practice finished.'),
     h('div', { class: 'stats' }, sum.n && stat(Math.round(sum.ok / sum.n * 100) + '%', 'Ibisubizo byiza', 'Correct'), stat(Math.max(1, Math.round(sum.mins)) + ' min', 'Igihe', 'Time')),
     h('button', { class: 'btn', onclick: () => go('practice') }, 'Imyitozo indi →'), h('button', { class: 'btn sec', onclick: () => go('home') }, 'Subira ahabanza'));
+  rollStats(); sfxWin();
 }
 
 // ===================== views =====================
 let INSTALL = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; if (VIEW === 'home' && !RUN) home(); });
 
+const greet = () => new Date().getHours() < 12 ? ['Mwaramutse', 'Good morning'] : new Date().getHours() < 18 ? ['Mwiriwe', 'Good afternoon'] : ['Mwiriwe', 'Good evening'];
+function streakChips() {
+  const sk = streak();
+  return [S.freezes > 0 && h('span', { class: 'chip ice', title: 'Streak freeze' }, '❄️ ' + S.freezes),
+    h('span', { class: 'chip fire' + (sk ? '' : ' zero'), title: 'Day streak' }, h('span', { class: 'fl' }, '🔥'), String(sk))];
+}
 function home() {
   const day = curDay(), i = dayIdx(day.id), bl = S.blocks[day.id] || {}, nxt = DAYS[i + 1];
   const nDone = BLOCKS.filter(b => bl[b.k]).length, nextB = BLOCKS.find(b => !bl[b.k]);
   const resumeK = S.resume && S.resume.key.startsWith(day.id + ':') ? S.resume.key.split(':')[1] : null;
-  const wd = DAYS.filter(d => d.week === day.week);
+  const goK = resumeK || (nextB && nextB.k);
+  const wd = DAYS.filter(d => d.week === day.week), wk = WEEKS.find(w => w.week === day.week);
+  const [gr, gEn] = greet(), mt = Math.round(S.minutes[today()] || 0);
+  const dateEn = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const hero = h('div', { class: 'hero' },
+    h('span', { class: 'lbl' }, '📅 Icyumweru ' + day.week + ' · ' + (day.test ? 'Ikizamini' : 'Umunsi ' + day.day)),
+    h('div', { class: 'hrow' },
+      h('div', { class: 'ht' }, h('div', { class: 't' }, day.title.rw), h('div', { class: 'en2' }, day.title.en),
+        h('small', {}, 'Week ' + day.week + (day.test ? ' · Weekly test' : ' · Day ' + day.day + ' · ~90 min'))),
+      day.test ? ring((S.tests[day.id] || 0) / 100, S.tests[day.id] != null ? S.tests[day.id] + '%' : '★', S.tests[day.id] != null ? 'amanota' : 'ikizamini')
+        : ring(nDone / 6, nDone + '/6', nDone === 6 ? 'byarangiye' : 'ibice')),
+    day.test
+      ? [h('button', { class: 'btn', onclick: () => startTest(day) }, S.tests[day.id] == null ? '▶ Tangira ikizamini' : '↻ Ongera ukore ikizamini'),
+         day.gate && S.tests[day.id] >= 80 && !S.done[day.id] && h('button', { class: 'btn sec', onclick: () => gate(day) }, '🚪 Irembo · Gate')]
+      : goK && h('button', { class: 'btn', id: 'go', onclick: () => startBlock(day, goK) },
+        '▶ ' + (resumeK ? 'Komereza aho wari ugeze' : nDone ? 'Komeza' : 'Tangira') + ': ' + BLOCKS.find(b => b.k === goK).rw),
+    S.done[day.id] && (nxt ? h('button', { class: 'btn', id: 'nextday', onclick: () => { S.cur = nxt.id; save(); go('home'); } }, 'Umunsi ukurikira →')
+      : h('div', { class: 'done-msg' }, '🎓 Urangije amasomo yose ari hano! Andi masomo araza vuba. Komeza gusubiramo mu Myitozo.', h('br'), h('small', {}, 'You finished all the lessons here. Keep practising until the next ones arrive.'))));
   const kids = [
-    h('div', { class: 'top' }, h('h1', {}, 'Icyongereza'), S.freezes > 0 && h('span', { class: 'chip', title: 'Streak freeze' }, '❄️ ' + S.freezes), h('span', { class: 'chip fire', title: 'Day streak' }, '🔥 ' + streak())),
+    h('div', { class: 'hello' }, h('div', { class: 'av', 'aria-hidden': 'true' }, 'B'), h('div', { class: 'hi' }, h('b', {}, gr + ', Benia!'), h('small', {}, gEn + ' · ' + dateEn)), streakChips()),
     !hasTTS && h('div', { class: 'note' }, 'Iyi telefoni ntishobora gusoma amajwi. Koresha Chrome.'),
     INSTALL && h('button', { class: 'btn sec', onclick: async () => { INSTALL.prompt(); INSTALL = null; home(); } }, '📲 Shyira Icyongereza kuri telefoni · Install'),
+    hero,
+    h('div', { class: 'wklbl' }, h('span', {}, wk ? 'Icyumweru ' + day.week + ': ' + wk.title.rw : ''), h('span', {}, wd.filter(d => S.done[d.id]).length + '/' + wd.length)),
     h('div', { class: 'weekstrip' }, wd.map(d => { const j = dayIdx(d.id), open = unlocked(j);
       return h('button', { class: (S.done[d.id] ? 'done' : '') + (d.id === day.id ? ' cur' : '') + (open ? '' : ' lock'), 'aria-label': d.title.en,
-        onclick: () => { if (!open) return toast('Banza urangize umunsi ubanza.'); S.cur = d.id; save(); go('home'); } }, d.test ? '★' : d.day); })),
-    h('div', { class: 'daycard' }, h('small', {}, 'Icyumweru ' + day.week + ' · ' + (day.test ? 'Ikizamini' : 'Umunsi ' + day.day) + '  ·  Week ' + day.week),
-      h('div', { class: 't' }, day.title.rw), h('div', { class: 'en2' }, day.title.en),
-      !day.test && [h('div', { class: 'pbar' }, h('i', { style: 'width:' + (nDone / 6 * 100) + '%' })), h('small', {}, nDone + ' / 6 · ' + (nDone === 6 ? 'Byarangiye!' : 'iminota ~90'))],
-      day.test
-        ? [S.tests[day.id] != null && h('p', {}, 'Amanota yawe: ', h('b', {}, S.tests[day.id] + '%')),
-           h('button', { class: 'btn', onclick: () => startTest(day) }, S.tests[day.id] == null ? '▶ Tangira ikizamini' : '↻ Ongera ukore ikizamini'),
-           day.gate && S.tests[day.id] >= 80 && !S.done[day.id] && h('button', { class: 'btn sec', onclick: () => gate(day) }, '🚪 Irembo · Gate')]
-        : nextB && h('button', { class: 'btn', id: 'go', onclick: () => startBlock(day, resumeK || nextB.k) },
-          '▶ ' + (resumeK ? 'Komereza aho wari ugeze' : nDone ? 'Komeza' : 'Tangira') + ': ' + BLOCKS.find(b => b.k === (resumeK || nextB.k)).rw),
-      S.done[day.id] && (nxt ? h('button', { class: 'btn', id: 'nextday', onclick: () => { S.cur = nxt.id; save(); go('home'); } }, 'Umunsi ukurikira →')
-        : h('p', {}, '🎓 Urangije amasomo yose ari hano! Andi masomo araza vuba. Komeza gusubiramo mu Myitozo.', h('br'), h('small', {}, 'You finished all the lessons here. Keep practising until the next ones arrive.'))))];
-  if (!day.test) for (const b of BLOCKS) {
-    const part = resumeK === b.k && !bl[b.k];
-    kids.push(h('button', { class: 'blk' + (bl[b.k] ? ' done' : '') + (part ? ' part' : ''), 'data-k': b.k, onclick: () => startBlock(day, b.k) },
-      h('span', { class: 'ic' }, b.ic), h('span', { class: 't' }, b.rw, h('small', {}, b.en)),
-      h('span', { class: 'm' }, bl[b.k] ? '✓' : part ? '▶ ' + (S.resume.i + 1) : b.min + ' min')));
-  }
-  put(...kids.filter(Boolean));
+        onclick: () => { if (!open) return toast('🔒 Banza urangize umunsi ubanza.'); S.cur = d.id; save(); go('home'); } }, S.done[d.id] && d.id !== day.id ? '✓' : d.test ? '★' : d.day); })),
+    !day.test && [h('div', { class: 'sect' }, h('b', {}, "Ibice by'uyu munsi"), h('small', {}, "Today's blocks")),
+      h('div', { class: 'path' }, BLOCKS.map(b => {
+        const part = resumeK === b.k && !bl[b.k];
+        return h('button', { class: 'blk' + (bl[b.k] ? ' done' : '') + (part ? ' part' : '') + (b.k === goK && !S.done[day.id] ? ' next' : ''), 'data-k': b.k, onclick: () => startBlock(day, b.k) },
+          h('span', { class: 'ic' }, bl[b.k] ? '✓' : b.ic), h('span', { class: 't' }, b.rw, h('small', {}, b.en)),
+          h('span', { class: 'm' }, bl[b.k] ? 'Byarangiye' : part ? '▶ ' + (S.resume.i + 1) : b.min + ' min'));
+      }))],
+    h('div', { class: 'goal' }, h('span', { class: 'gi' }, mt >= 90 ? '🏅' : '⏱️'),
+      h('div', { class: 'gt' }, "Intego y'uyu munsi · Daily goal", bar(mt / 90), h('small', {}, mt + ' / 90 min'))),
+  ];
+  put(...kids);
   if (FROZE) { toast('❄️ Uburinzi bwarinze iminsi yawe ikurikiranye. / A streak freeze saved your streak.'); FROZE = 0; }
 }
+const HUES = ['#12895c', '#1a95d1', '#7b61ff', '#ff8a2a', '#e0478c', '#11a99a', '#c98a00', '#5b6cf0'];
 function days() {
   const cur = curDay().id;
   put(h('h1', {}, ...two('Amasomo', 'Lessons')), ...WEEKS.map(w => {
-    const wd = DAYS.filter(d => d.week === w.week), n = wd.filter(d => S.done[d.id]).length;
-    return h('section', { class: 'wk' }, h('div', { class: 'wkhead' }, h('div', {}, h('b', {}, 'Icyumweru ' + w.week + ': ' + w.title.rw), h('small', {}, w.title.en)), h('span', { class: 'chip' }, n + '/' + wd.length)),
-      wd.map(d => {
+    const wd = DAYS.filter(d => d.week === w.week), n = wd.filter(d => S.done[d.id]).length, open0 = unlocked(dayIdx(wd[0].id));
+    return h('section', { class: 'wk' + (open0 ? '' : ' locked') },
+      h('div', { class: 'wkban', style: '--h:' + HUES[(w.week - 1) % HUES.length] }, h('span', { class: 'wn' }, open0 ? w.week : '🔒'),
+        h('div', { class: 'wt' }, 'Icyumweru ' + w.week + ': ' + w.title.rw, h('small', {}, 'Week ' + w.week + ' · ' + w.title.en), bar(n / wd.length)),
+        h('span', { class: 'chip' }, n + '/' + wd.length)),
+      h('div', { class: 'tl' }, wd.map(d => {
         const open = unlocked(dayIdx(d.id)), done = !!S.done[d.id], nb = BLOCKS.filter(b => (S.blocks[d.id] || {})[b.k]).length;
-        return h('button', { class: 'drow' + (done ? ' done' : '') + (d.id === cur ? ' cur' : '') + (open ? '' : ' lock'),
-          onclick: () => { if (!open) return toast('Banza urangize umunsi ubanza.'); S.cur = d.id; save(); go('home'); } },
-          h('span', { class: 'dot' }, done ? '✓' : open ? (d.test ? '★' : d.day) : '🔒'), h('span', { class: 'dt' }, d.title.rw, h('small', {}, d.title.en)),
+        return h('button', { class: 'drow' + (done ? ' done' : '') + (d.id === cur ? ' cur' : '') + (open ? '' : ' lock') + (d.test ? ' test' : ''),
+          onclick: () => { if (!open) return toast('🔒 Banza urangize umunsi ubanza.'); S.cur = d.id; save(); go('home'); } },
+          h('span', { class: 'dot' }, done ? '✓' : open ? (d.test ? '★' : d.day) : '🔒'),
+          h('span', { class: 'dt' }, d.title.rw, h('small', {}, d.title.en), d.id === cur && h('span', { class: 'here' }, 'Uri hano · You are here')),
           d.test ? (S.tests[d.id] != null && h('span', { class: 'chip' }, S.tests[d.id] + '%')) : (nb > 0 && !done && h('span', { class: 'chip' }, nb + '/6')));
-      }));
+      })));
   }));
+  setTimeout(() => { const c = $('.drow.cur'); if (c && VIEW === 'days') c.scrollIntoView({ block: 'center', behavior: RM() ? 'auto' : 'smooth' }); }, 300);
 }
 function practice() {
   const n = learned().length, mis = mistakeItems().length;
-  const card = (ic, rw, en, sub, fn, dis) => h('button', { class: 'pcard', disabled: dis, onclick: fn }, h('span', { class: 'ic' }, ic), h('span', { class: 't' }, rw, h('small', {}, en)), sub ? h('span', { class: 'chip' }, sub) : null);
-  put(h('h1', {}, ...two('Imyitozo', 'Practice')), h('p', { class: 'en2' }, "Imyitozo y'inyongera, igihe cyose ushaka. · Extra practice, any time."),
-    card('🎯', 'Amakosa yanjye', 'Fix my mistakes', mis, practiseMistakes, !mis),
-    card('🧩', 'Huza amagambo', 'Match the pairs', null, matchGame, n < 4),
-    card('🎧', 'Umva usubiremo', 'Listen and repeat, hands-free', null, () => go('hands'), !n),
-    card('📒', 'Amagambo nize', 'My phrases', n, () => go('phrases'), !n),
-    card('👂', 'Amajwi', 'Sound practice', null, () => go('sounds')),
+  const card = (ic, rw, en, sub, fn, dis, pc, wide) => h('button', { class: 'pcard' + (wide ? ' wide' : ''), style: '--pc:' + pc, disabled: dis, onclick: fn },
+    h('span', { class: 'ic' }, ic), h('span', { class: 't' }, rw, h('small', {}, en)), sub ? h('span', { class: 'chip' }, sub) : null);
+  put(h('div', { class: 'hello' }, h('div', { class: 'hi' }, h('h1', {}, ...two('Imyitozo', 'Practice'))), streakChips()),
+    h('p', { class: 'en2' }, "Imyitozo y'inyongera, igihe cyose ushaka. · Extra practice, any time."),
+    h('div', { class: 'grid2' },
+      card('🎯', 'Amakosa yanjye', 'Fix my mistakes', mis, practiseMistakes, !mis, 'var(--bad)'),
+      card('🧩', 'Huza amagambo', 'Match the pairs', null, matchGame, n < 4, 'var(--purple)'),
+      card('🎧', 'Umva usubiremo', 'Listen and repeat, hands-free', null, () => go('hands'), !n, 'var(--blue)', true),
+      card('📒', 'Amagambo nize', 'My phrases', n, () => go('phrases'), !n, 'var(--g)'),
+      card('👂', 'Amajwi', 'Sound practice', null, () => go('sounds'), false, 'var(--orange)')),
     !n && h('p', { class: 'note' }, 'Banza urangize isomo rya mbere; amagambo wize azagaragara hano.'));
 }
 function phrases() {
@@ -964,10 +1062,10 @@ function hands() {
 }
 function sounds() {
   put(h('h1', {}, ...two('Amajwi', 'Sound practice')), h('p', { class: 'en2' }, 'Hitamo ijwi ushaka kwitoza. · Pick a sound to practise.'),
-    ...Object.entries(SOUNDS).map(([k, u]) => {
+    ...Object.entries(SOUNDS).map(([k, u], j) => {
       const pairs = DAYS.filter(d => d.sound === k).flatMap(d => d.pairs);
-      return h('button', { class: 'pcard', onclick: () => run({ steps: soundSteps(k, shuffle(pairs).slice(0, 6), Math.random), done: practiceDone }) },
-        h('span', { class: 'ic' }, '👂'), h('span', { class: 't' }, u.title.rw, h('small', {}, u.title.en)));
+      return h('button', { class: 'pcard', style: '--pc:' + HUES[j % HUES.length], onclick: () => run({ steps: soundSteps(k, shuffle(pairs).slice(0, 6), Math.random), done: practiceDone }) },
+        h('span', { class: 'ic' }, '👂'), h('span', { class: 't' }, u.title.rw, h('small', {}, u.title.en)), h('span', { class: 'chip' }, '▶'));
     }));
 }
 function seg(label, key, options) {
@@ -979,7 +1077,7 @@ function heat() {
   for (let k = 34; k >= 0; k--) {
     const d = addDays(today(), -k), m = S.minutes[d] || 0;
     const l = S.frozen[d] ? 'lf' : m >= 60 ? 'l4' : m >= 30 ? 'l3' : m >= 10 ? 'l2' : m > 0 || S.dates[d] ? 'l1' : '';
-    cells.push(h('i', { class: l + (k === 0 ? ' today' : ''), title: d + ': ' + Math.round(m) + ' min' }));
+    cells.push(h('i', { class: l + (k === 0 ? ' today' : ''), style: '--i:' + (34 - k), title: d + ': ' + Math.round(m) + ' min' }));
   }
   return h('div', {}, h('div', { class: 'heat' }, cells), h('div', { class: 'legend' }, h('span', {}, '← iminsi 35 ishize'), h('span', {}, '❄️ = uburinzi'), h('span', {}, 'uyu munsi →')));
 }
@@ -994,17 +1092,22 @@ function progress() {
     f.text().then(t => { S = loadState(JSON.parse(t)); save(); applySettings(); toast('Byagaruwe. · Backup restored.'); go('home'); }).catch(() => toast('Iyi dosiye ntikunze. · That file did not work.'));
   } });
   const journal = Object.entries(S.journal).filter(([, j]) => j.t && j.t.trim());
-  put(h('h1', {}, ...two('Aho ugeze', 'Progress')),
+  const nDoneL = lessons.filter(d => S.done[d.id]).length;
+  put(h('div', { class: 'hello' }, h('div', { class: 'hi' }, h('h1', {}, ...two('Aho ugeze', 'Progress'))), streakChips()),
+    h('div', { class: 'lvl' }, ring(nDoneL / lessons.length, Math.round(nDoneL / lessons.length * 100) + '%', 'amasomo', 'dark'),
+      h('div', { class: 'lt' }, h('b', {}, nDoneL + ' / ' + lessons.length + ' amasomo'), h('small', {}, 'Lessons finished, weeks 1–' + WEEKS.length),
+        bar(nDoneL / lessons.length))),
     h('div', { class: 'stats' },
       stat('🔥 ' + streak(), 'Iminsi ikurikiranye', 'Day streak'),
-      stat(lessons.filter(d => S.done[d.id]).length + ' / ' + lessons.length, 'Amasomo', 'Lessons done'),
+      stat('🏆 ' + Object.values(S.tests).filter(t => t >= 80).length, 'Ibizamini watsinze', 'Tests passed'),
       stat(cards.length, 'Amagambo wize', 'Phrases learned'),
       stat(cards.filter(c => c.s >= STEPS.length).length, 'Ayo wafashe neza', 'Mastered'),
       stat(Math.round(mins), 'Iminota yose', 'Minutes total'),
       stat('❄️ ' + S.freezes, 'Uburinzi', 'Streak freezes')),
     h('h2', {}, ...two('Iminsi wize', 'Study calendar')), heat(),
     h('h2', {}, ...two('Ibizamini', 'Weekly tests')),
-    h('div', { class: 'box' }, WEEKS.map(w => { const id = 'w' + pad(w.week) + 'd7'; return h('div', {}, 'Icyumweru ' + w.week + ': ', h('b', {}, S.tests[id] != null ? S.tests[id] + '%' : '—')); })),
+    h('div', { class: 'box tests' }, WEEKS.map(w => { const id = 'w' + pad(w.week) + 'd7', t = S.tests[id];
+      return h('div', { class: 'tscore' + (t >= 80 ? ' pass' : '') }, (t >= 80 ? '🏆 ' : '') + 'Icy. ' + w.week, h('b', {}, t != null ? t + '%' : '—')); })),
     h('h2', {}, ...two('Amakosa akunze kugaruka', 'Most repeated mistakes')),
     h('div', { class: 'box' }, mis.length ? h('table', {}, mis.map(([en, m]) => h('tr', {}, h('td', {}, en, h('br'), h('small', {}, m.rw)), h('td', {}, '×' + m.n),
       h('td', {}, h('button', { class: 'mini', 'aria-label': 'Siba', onclick: () => { delete S.mistakes[en]; save(); go('progress'); } }, '🗑'))))) : 'Nta makosa arandikwa.',
@@ -1029,6 +1132,7 @@ function progress() {
     h('button', { class: 'btn sec', onclick: () => file.click() }, '⬆ Garura kopi · Import'), file,
     h('button', { class: 'btn ghost', onclick: () => go('check') }, 'Kugenzura Ikinyarwanda (Chris)'),
     h('button', { class: 'btn warn', onclick: () => { if (confirm('Gusiba byose? · Delete all progress?')) { S = blank(); S.onboarded = true; save(); applySettings(); go('home'); } } }, 'Siba byose · Reset'));
+  rollStats();
 }
 function check() { // for Chris: every Kinyarwanda line that needs a native speaker's eye
   const rows = [], alts = [];
@@ -1049,25 +1153,28 @@ function check() { // for Chris: every Kinyarwanda line that needs a native spea
 function onboarding(step = 0) {
   VIEW = 'onb'; $('#nav').hidden = true;
   const next = () => onboarding(step + 1);
+  const big = e => h('div', { class: 'big' }, h('span', {}, e));
+  const tip = (i, t) => h('div', { class: 'box' }, h('span', { class: 'bi' }, i), h('span', {}, t));
   const screens = [
-    () => [h('div', { class: 'bigemoji' }, '👋'), h('h1', { class: 'center' }, 'Murakaza neza, Benia!'),
+    () => [big('👋'), h('h1', { class: 'center' }, 'Murakaza neza, Benia!'),
       h('p', {}, 'Iyi porogaramu izakwigisha Icyongereza buri munsi. Buri munsi ufite ibice 6 (iminota 90 yose hamwe). Kanda “Komeza” ukore igice gikurikira.'),
       h('p', { class: 'en2' }, 'Welcome! Six short blocks a day, about 90 minutes. Tap “Continue” and the app tells you what is next.'), h('button', { class: 'btn', onclick: next }, 'Komeza →')],
     () => { const help = h('div', { class: 'note', hidden: true }, 'Fungura ijwi rya telefoni. Niba bikomeje, koresha Chrome, cyangwa ushyiremo “Speech Services by Google” muri Settings → Accessibility → Text-to-speech.');
-      return [h('div', { class: 'bigemoji' }, '🔊'), h('h1', { class: 'center' }, 'Reka turebe ijwi'), h('p', { class: 'en2 center' }, 'Sound check'),
+      return [big('🔊'), h('h1', { class: 'center' }, 'Reka turebe ijwi'), h('p', { class: 'en2 center' }, 'Sound check'),
         h('button', { class: 'btn sec', onclick: () => speak('Hello Benia! Welcome to English.') }, '🔊 Kanda wumve'),
         h('div', { class: 'row' }, h('button', { class: 'btn warn', onclick: () => { help.hidden = false; } }, '✗ Sinumvise'), h('button', { class: 'btn', onclick: next }, '✓ Numvise')), help]; },
-    () => [h('div', { class: 'bigemoji' }, '🎤'), h('h1', { class: 'center' }, 'Reka turebe mikoro'), h('p', { class: 'en2 center' }, 'Microphone check'),
+    () => [big('🎤'), h('h1', { class: 'center' }, 'Reka turebe mikoro'), h('p', { class: 'en2 center' }, 'Microphone check'),
       SR ? [h('p', {}, 'Kanda 🎤 hanyuma uvuge: “Hello”. Telefoni izakubwira niba yakumvise.'), sayWidget(['hello'])]
         : h('div', { class: 'note' }, 'Iyi telefoni ntishobora kumva ijwi ryawe. Ushobora kwifata amajwi ukiyumva.'),
       h('button', { class: 'btn', onclick: next }, 'Komeza →')],
-    () => [h('div', { class: 'bigemoji' }, '💡'), h('h1', { class: 'center' }, 'Ibyo kumenya'),
-      h('div', { class: 'box' }, '← Subira ku mwitozo ubanza.'), h('div', { class: 'box' }, '✕ Iyo ufunze, aho wari ugeze harabikwa.'),
-      h('div', { class: 'box' }, '👆 Kanda ku ijambo ryose uryumve.'), h('div', { class: 'box' }, '🔇 Uri muri bisi? Kanda “Sinshobora kumva ubu”.'),
-      h('div', { class: 'box' }, '❄️ Gutsinda ikizamini cy\'icyumweru biguha uburinzi: nusiba umunsi, iminsi yawe ikurikiranye ntisibangana.'),
+    () => [big('💡'), h('h1', { class: 'center' }, 'Ibyo kumenya'),
+      tip('←', 'Subira ku mwitozo ubanza.'), tip('✕', 'Iyo ufunze, aho wari ugeze harabikwa.'),
+      tip('👆', 'Kanda ku ijambo ryose uryumve.'), tip('🔇', 'Uri muri bisi? Kanda “Sinshobora kumva ubu”.'),
+      tip('🔥', 'Ibisubizo byinshi bikurikiranye ni byo bikongerera umuriro!'),
+      tip('❄️', 'Gutsinda ikizamini cy\'icyumweru biguha uburinzi: nusiba umunsi, iminsi yawe ikurikiranye ntisibangana.'),
       h('button', { class: 'btn', onclick: () => { S.onboarded = true; save(); go('home'); } }, '🚀 Tangira')]
   ];
-  put(...screens[step]().flat());
+  put(h('div', { class: 'steps', 'aria-hidden': 'true' }, screens.map((x, k) => h('i', { class: k === step ? 'on' : '' }))), ...screens[step]().flat());
   window.scrollTo(0, 0);
 }
 const VIEWS = { home, days, practice, progress, phrases, hands, sounds, check, summary: () => {}, gate: () => {} };

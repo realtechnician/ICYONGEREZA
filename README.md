@@ -30,6 +30,7 @@ Day 7 of each week is a test. She needs 80% to open the next week. Week 4 ends w
 
 ## Features
 
+- **Lively design.** Colours from the Rwandan flag, a rounded font, a greeting by time of day, a progress ring for today's six blocks and a coloured path of blocks with the next one pulsing. Steps slide in, right answers pop, wrong ones shake, and the speaker button ripples while the phone talks. Three, five or ten right answers in a row light a 🔥 combo with confetti, and finishing a block or test brings a medal and confetti. Flashcards flip over, dialogues look like a chat, and word tiles glide into place. Everything also works in dark mode, and the animations switch off if the phone is set to reduce motion.
 - **More than one right answer.** "I am fine thanks", "I'm fine, thank you" and "Fine, thank you." are all accepted. The app ignores capitals and punctuation, and treats contractions (I'm = I am), numbers (500 = five hundred) and US/UK spelling (color = colour) as the same. A one-letter slip in a long word counts as a typo, but "he" for "she" is a mistake. Multiple-choice questions never offer a "wrong" option that is actually also right.
 - **Back button.** ← at the bottom (or the phone's back gesture) goes to the previous exercise.
 - **Resume.** ✕ closes a block and saves her place; the home screen shows "Komereza aho wari ugeze".
@@ -48,6 +49,7 @@ Day 7 of each week is a test. She needs 80% to open the next week. Week 4 ends w
 |---|---|
 | `index.html`, `style.css`, `app.js` | The app |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Offline use and "Add to Home screen" |
+| `fonts/nunito.woff2` | The Nunito font (SIL Open Font License, see `fonts/OFL.txt`), stored here so it works offline |
 | `lessons/index.json` | The list of weeks the app loads |
 | `lessons/week-01.json` ... `week-08.json` | The lessons |
 | `lessons/sounds.json` | The sound-lab explanations |

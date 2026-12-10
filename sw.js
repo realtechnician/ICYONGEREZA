@@ -1,6 +1,6 @@
 // Offline support: cache the app and lessons.
-const CACHE = 'icyongereza-v4';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'icon.svg', 'manifest.webmanifest',
+const CACHE = 'icyongereza-v5';
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'icon.svg', 'manifest.webmanifest', 'fonts/nunito.woff2',
   'lessons/index.json', 'lessons/sounds.json',
   'lessons/week-01.json', 'lessons/week-02.json', 'lessons/week-03.json', 'lessons/week-04.json',
   'lessons/week-05.json', 'lessons/week-06.json', 'lessons/week-07.json', 'lessons/week-08.json'];
